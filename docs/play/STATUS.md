@@ -1,5 +1,10 @@
 # Epocheye Play: status
 
+## Drop-off and saved progress (2026-11-29)
+
+- **Drop-off.** Story view already sent start, chapter start, chapter finish and complete, and the admin dashboard already had a funnel. The open world sent none of them. It now sends the same events (with view "world"), plus pressed Play, the world loaded, and fell back to Story view (with the reason). The dashboard funnel is now one table per view.
+- **Saved progress.** Both views already saved to the browser (localStorage) after every step and picked up from there. Nothing told the player. Now the open world's title says "Welcome back", which mission they are on, and offers Continue or Start over (two taps). Story view shows "Welcome back. You are where you left off." for a few seconds. A new player sees that progress saves on this device.
+
 ## The next site, locked (2026-11-29, live)
 
 Both end screens now close on Konark Sun Temple, locked: a dim picture of its scan, "You cannot play it yet", Share and Get in a week early. Story view and the open world (PC and phone settings) play through to it with no errors on a build with no database.
@@ -9,7 +14,7 @@ Both end screens now close on Konark Sun Temple, locked: a dim picture of its sc
 Done locally and tested on a production build. Nothing is committed or pushed yet.
 
 - **Chapter 3 ceiling.** The hall was re-rendered brighter and cleaner. Today's ceilings in every room are bare timber planks instead of a dark smear. The upper hall, balcony and corner room were re-rendered brighter in both eras. Story pack is now `v2`.
-- **/preorder.** The Diwali promise is gone (31 December 2026 or a full refund).
+- **Pre-order receipt text.** Pre-orders are closed and /preorder redirects to the home page. Nothing in Play or on the site sends anyone there. The only change was to the promise line in the receipt emails for people who paid before pre-orders closed: it no longer says Diwali, it says 31 December 2026 or a full refund.
 - **"Where do you want this next?"** Asked after the Prologue and after Chapter 1, in both views. Answers are on the admin dashboard.
 - **The ending.** Share, Today's puzzle and Vote for the next place, then Play again.
 - **The model (open world).** Real 3D hedges and flower beds, painted city buildings, mown lawn, less smeared 1791 earth, lifted shade under the palace eaves, a palace with twice the carved detail, and people at twice the detail.

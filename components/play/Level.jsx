@@ -76,10 +76,14 @@ function init({ slug, site, chapters, startChapter }) {
 		if (screen === "play" && atReveal(game, chapters)) game = reduce(game, { type: "reveal" }, chapters);
 	}
 	const start = startView(site, chapters[game.chapter], null);
+	// Back from an earlier visit, part way through: say so for a few seconds, so nobody thinks the
+	// game forgot them.
+	const welcome = !linked && screen === "play" && !game.complete && (game.chapter > 0 || game.step > 0);
 	return {
 		ctx: { site, chapters },
 		game,
 		screen,
+		welcome,
 		held: linked ? game : null, // the state a ?ch link opened with: it is not saved until the player does something
 		view: start.view,
 		missing: start.missing, // { chapter, node }: a chapter whose start viewpoint this pack does not have
@@ -151,6 +155,8 @@ function levelReducer(s, a) {
 		}
 		case "close":
 			return s.open ? { ...s, open: null } : s;
+		case "welcome-off":
+			return s.welcome ? { ...s, welcome: false } : s;
 		case "pick":
 			return story({ type: "pick", option: a.option });
 		case "place": {
@@ -327,6 +333,11 @@ function chapterLine(c) {
 
 export default function Level({ slug, version, site, chapters, urls, startChapter = null, debug = false }) {
 	const [s, dispatch] = useReducer(levelReducer, { slug, site, chapters, startChapter }, init);
+	useEffect(() => {
+		if (!s.welcome) return undefined;
+		const t = setTimeout(() => dispatch({ type: "welcome-off" }), 8000);
+		return () => clearTimeout(t);
+	}, [s.welcome]);
 	const [narrator] = useState(() => createNarrator(urls));
 	const [soundOn, setSoundOn] = useState(false);
 	const [voice, setVoice] = useState({ checked: false, id: null, clips: null });
@@ -613,7 +624,7 @@ export default function Level({ slug, version, site, chapters, urls, startChapte
 				</div>
 				{showProof ? <Switch compact className="play-top-proof" label={proofLabel} on={g.proof} onChange={(on) => dispatch({ type: "proof", on })} /> : null}
 				<p className="play-note" role="status" aria-live="polite">
-					{soundNote}
+					{s.welcome ? "Welcome back. You are where you left off. Your progress is saved on this device." : soundNote}
 				</p>
 			</header>
 			{debug ? (

@@ -19,13 +19,16 @@ export function pct(n, d) {
 
 // stories: Map slug -> { name, story } for the sites in play.
 export function funnelView(rows, stories) {
+	// One funnel per site and view: Story view and the open world lose players at different places.
 	const bySite = new Map();
 	for (const r of rows || []) {
-		if (!bySite.has(r.site)) bySite.set(r.site, []);
-		bySite.get(r.site).push(r);
+		const view = r.view === "world" ? "world" : "story";
+		const k = `${r.site}|${view}`;
+		if (!bySite.has(k)) bySite.set(k, { slug: r.site, view, list: [] });
+		bySite.get(k).list.push(r);
 	}
 	const out = [];
-	for (const [slug, list] of bySite) {
+	for (const { slug, view, list } of bySite.values()) {
 		const story = stories.get(slug)?.story;
 		const get = (name, chapter = null) => list.find((r) => r.name === name && (r.chapter ?? null) === chapter)?.players || 0;
 		const chapters = (story?.chapters || []).map((c) => ({ id: c.id, title: c.title || "", preview: !!c.preview }));
@@ -35,6 +38,10 @@ export function funnelView(rows, stories) {
 
 		const start = get("start");
 		const steps = [{ key: "start", label: "Opened the level", players: start }];
+		if (view === "world") {
+			steps.push({ key: "enter", label: "Pressed Play", players: get("world_enter") });
+			steps.push({ key: "loaded", label: "The world loaded", players: get("world_loaded") });
+		}
 		for (const c of chapters) {
 			const name = `${c.id}${c.title ? `  ${c.title}` : ""}${c.preview ? " (preview)" : ""}`;
 			const s = get("chapter_start", c.id);
@@ -58,7 +65,8 @@ export function funnelView(rows, stories) {
 			if (s.preview) prevPreview = s.players;
 			else prev = s.players;
 		}
-		out.push({ slug, name: stories.get(slug)?.name || slug, steps, start, complete: get("complete") });
+		const name = stories.get(slug)?.name || slug;
+		out.push({ key: `${slug}|${view}`, slug, view, name: `${name}, ${view === "world" ? "open world" : "Story view"}`, steps, start, complete: get("complete") });
 	}
 	return out.sort((a, b) => b.start - a.start);
 }

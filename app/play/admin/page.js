@@ -92,7 +92,9 @@ export default async function PlayAdminPage({ searchParams }) {
 	const funnelSites = funnelView(stats.funnel.rows, stories);
 	const starts = funnelSites.reduce((a, s) => a + s.start, 0);
 	const completes = funnelSites.reduce((a, s) => a + s.complete, 0);
-	const completeBySite = new Map(funnelSites.map((s) => [s.slug, s.complete]));
+	// Both views of a site together: the proof table counts players across them.
+	const completeBySite = new Map();
+	for (const s of funnelSites) completeBySite.set(s.slug, (completeBySite.get(s.slug) || 0) + s.complete);
 	const detailRows = stats.details.rows || [];
 	const detailsOf = (names) => barRows(detailRows.filter((r) => names.includes(r.name)).map((r) => ({ ...r, site: r.site ? siteName(r.site) : "(none)", value: r.events })));
 	const lensTotals = new Map();
@@ -143,7 +145,7 @@ export default async function PlayAdminPage({ searchParams }) {
 		},
 		yearVotes: { error: stats.yearVotes.error, items: yearItems },
 		whereNext: { error: stats.whereNext.error, rows: whereNextRows(stats.whereNext.rows) },
-		details: { error: stats.details.error, share: detailsOf(["share"]), email: detailsOf(["email_given", "unlock"]), cta: detailsOf(["cta_click"]) },
+		details: { error: stats.details.error, share: detailsOf(["share"]), email: detailsOf(["email_given", "unlock"]), cta: detailsOf(["cta_click"]), fallback: detailsOf(["world_fallback"]) },
 		emailsError: stats.emailsStored.error,
 		daily,
 		dailyError: stats.daily.error,

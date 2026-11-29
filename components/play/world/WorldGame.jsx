@@ -9,7 +9,7 @@ import { startTransition, Suspense, useCallback, useEffect, useMemo, useReducer,
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Physics, useRapier } from "@react-three/rapier";
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
-import { castYearVote, chapterProgress, choicePick, finishRun, setQuiet } from "@/lib/play/api";
+import { castYearVote, chapterProgress, choicePick, finishRun, flush, setQuiet, track } from "@/lib/play/api";
 import { createNarrator, discoverVoices } from "@/lib/play/audio";
 import { loadSite, packUrls } from "@/lib/play/pack";
 import { recordWhere, WHERE_OPTIONS, WHERE_QUESTION, whereAnswered, whereAskAfter } from "@/lib/play/whereNext";
@@ -104,6 +104,8 @@ export default function WorldGame({ slug, packVersion, worldVersion }) {
 		const support = worldSupport();
 		if (!support.ok) {
 			// Too weak for the open world: the panorama level is the fallback.
+			track("world_fallback", { site: slug, props: { view: "world", reason: "unsupported" } });
+			flush({ closing: true });
 			window.location.replace(`/play/${slug}?view=story`);
 			return undefined;
 		}
@@ -117,7 +119,11 @@ export default function WorldGame({ slug, packVersion, worldVersion }) {
 				const presetId = savedPreset() || detectPreset(support.gpu);
 				setBoot({ status: "ready", world, missions, site, story: site.story, presetId, touch: isTouchDevice() });
 			})
-			.catch((e) => live && setBoot({ status: "error", message: e?.message || "The world did not load." }));
+			.catch((e) => {
+				if (!live) return;
+				track("world_fallback", { site: slug, props: { view: "world", reason: "files" } });
+				setBoot({ status: "error", message: e?.message || "The world did not load." });
+			});
 		return () => {
 			live = false;
 		};
@@ -154,6 +160,17 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 			return initialWorldState();
 		}
 	});
+	// Where the save on this device left the player, as the page opened: the title screen says
+	// "welcome back" and offers a fresh start, and the analytics mark the visit as resumed.
+	const [saved] = useState(() => ({
+		mission: state.mission,
+		n: state.mission + 1,
+		of: missions.missions.length,
+		title: missions.missions[state.mission]?.title || "",
+		resumed: state.mission > 0 || state.objective > 0 || state.phase !== "intro",
+		finished: state.phase === "done",
+	}));
+	const enteredAt = useRef(0);
 	const [phase, setPhase] = useState("title"); // title | loading | world
 	const [progress, setProgress] = useState(0);
 	const [loaded, setLoaded] = useState(false);
@@ -363,6 +380,12 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 		return () => setQuiet(false);
 	}, []);
 
+	// Drop-off, as in Story view: opened, pressed Play, loaded, each chapter started and finished,
+	// completed. Every event says view "world" so the dashboard keeps the two views apart.
+	useEffect(() => {
+		track("start", { site: slug, chapter: missions.missions[saved.mission]?.chapter || null, props: { view: "world", resumed: saved.resumed } });
+	}, [slug, missions, saved]);
+
 	// The existing run records, so the year vote counts. Each call fails softly with no server.
 	const reported = useRef(state);
 	useEffect(() => {
@@ -370,9 +393,13 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 		reported.current = state;
 		if (prev === state) return;
 		const list = missions.missions;
-		if (prev.phase === "intro" && state.phase === "play") chapterProgress(slug, list[state.mission]?.chapter, "start");
+		if (prev.phase === "intro" && state.phase === "play") {
+			chapterProgress(slug, list[state.mission]?.chapter, "start");
+			track("chapter_start", { site: slug, chapter: list[state.mission]?.chapter || null, props: { view: "world" } });
+		}
 		if (state.mission !== prev.mission || (state.phase === "done" && prev.phase !== "done")) {
 			chapterProgress(slug, list[prev.mission]?.chapter, "finish");
+			track("chapter_finish", { site: slug, chapter: list[prev.mission]?.chapter || null, props: { view: "world" } });
 			// The Prologue or Chapter 1 has just ended: ask once where the player wants this next.
 			const at = whereAskAfter(list[prev.mission]?.chapter);
 			if (at && !debugMode && !whereAnswered(slug, at)) startTransition(() => setWhere(at));
@@ -450,6 +477,7 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 			// The story is finished here, whether or not the player presses on past the card.
 			chapterProgress(slug, mission?.chapter, "finish");
 			finishRun(slug, { lens: story.default_lens || "traveller", vote: state.vote });
+			track("complete", { site: slug, props: { view: "world", lens: story.default_lens || "traveller" } });
 		}
 		return undefined;
 		// Runs once per objective, once any card in front of it has been closed.
@@ -757,8 +785,10 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 			for (const n of voices.roles.values()) n.setEnabled(withSound);
 			setSound(withSound);
 			setPhase("loading");
+			enteredAt.current = Date.now();
+			track("world_enter", { site: slug, props: { view: "world", sound: withSound, resumed: saved.resumed, preset: presetId } });
 		},
-		[voices],
+		[voices, slug, saved, presetId],
 	);
 
 	const toggleSound = useCallback(() => {
@@ -778,7 +808,20 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 		setLoaded(true);
 		setPhase((p) => (p === "loading" ? "world" : p));
 	}, []);
-	const onError = useCallback((e) => setError(e?.message || "The world did not load."), []);
+	// The player is in the world: after pressing Play and once the scene is ready (it starts loading
+	// behind the title screen, so this is not the same moment as onReady). secs is the wait they saw.
+	useEffect(() => {
+		if (phase !== "world") return;
+		const secs = enteredAt.current ? Math.round((Date.now() - enteredAt.current) / 100) / 10 : null;
+		track("world_loaded", { site: slug, props: { view: "world", secs, preset: presetId } });
+	}, [phase, slug, presetId]);
+	const onError = useCallback(
+		(e) => {
+			track("world_fallback", { site: slug, props: { view: "world", reason: "device", preset: presetId } });
+			setError(e?.message || "The world did not load.");
+		},
+		[slug, presetId],
+	);
 
 	useEffect(() => {
 		if (loaded && phase === "loading") {
@@ -882,6 +925,7 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 				talking={talking}
 				sound={sound}
 				presetId={presetId}
+				saved={saved}
 				onEnter={enter}
 				onBegin={() => dispatch({ type: "begin" })}
 				onSkip={scripts.skip}

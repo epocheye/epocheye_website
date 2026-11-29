@@ -315,6 +315,16 @@ function StoryDone({ slug, site, missions, onReplay }) {
 	);
 }
 
+// Two taps, so a stray one never wipes a saved game.
+function StartOver({ onConfirm }) {
+	const [sure, setSure] = useState(false);
+	return (
+		<button type="button" className="w-link w-title-over" onClick={() => (sure ? onConfirm() : setSure(true))}>
+			{sure ? "Tap again to wipe your progress and start over" : "Start over from the beginning"}
+		</button>
+	);
+}
+
 export default function WorldHud(p) {
 	const { slug, rt, world, missions, site, packVersion, packFile, input, touch, phase, progress, state, mission, objective, prompt, riding, line, card, note, choice, shifting, restoring, talking, sound, presetId, pano, sketch, lookHeld, order, missionChip, liveBeat, panel } = p;
 	const [menu, setMenu] = useState(false);
@@ -343,10 +353,20 @@ export default function WorldHud(p) {
 						))}
 					</dl>
 				) : null}
+				{p.saved?.resumed ? (
+					<p className="w-title-saved" role="status">
+						{p.saved.finished
+							? "Welcome back. You finished this story on this device."
+							: `Welcome back. You are on mission ${p.saved.n} of ${p.saved.of}${p.saved.title ? `: ${p.saved.title}` : ""}. Your progress is saved on this device.`}
+					</p>
+				) : (
+					<p className="w-title-saved is-quiet">Your progress saves on this device as you play.</p>
+				)}
 				<div className="w-title-actions">
-					<button type="button" className="w-btn is-hot" onClick={() => p.onEnter(true)}>Play with sound</button>
-					<button type="button" className="w-btn" onClick={() => p.onEnter(false)}>Play muted</button>
+					<button type="button" className="w-btn is-hot" onClick={() => p.onEnter(true)}>{p.saved?.resumed ? "Continue with sound" : "Play with sound"}</button>
+					<button type="button" className="w-btn" onClick={() => p.onEnter(false)}>{p.saved?.resumed ? "Continue muted" : "Play muted"}</button>
 				</div>
+				{p.saved?.resumed ? <StartOver onConfirm={p.onReplay} /> : null}
 				<Link className="w-link" href={`/play/${slug}?view=story`}>Open Story view instead</Link>
 			</div>
 		);

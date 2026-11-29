@@ -63,7 +63,7 @@ export default function Dashboard({ v }) {
 				note="Distinct players (anonymous ids) who reached each step in the range. Started counts the chapter_start event, finished counts chapter_finish. Lost since previous step is the share of the step above who did not reach this one. A player who resumes mid-level can appear in a later step without the earlier ones."
 				error={v.funnel.error}
 			>
-				{v.funnel.sites.length ? v.funnel.sites.map((s) => <Funnel key={s.slug} site={s} />) : <Empty />}
+				{v.funnel.sites.length ? v.funnel.sites.map((s) => <Funnel key={s.key} site={s} />) : <Empty />}
 			</Section>
 
 			<div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
@@ -193,6 +193,13 @@ export default function Dashboard({ v }) {
 				</Section>
 				<Section title="CTA clicks" note="cta_click events, by button." error={v.details.error}>
 					<DetailTable rows={v.details.cta} />
+				</Section>
+				<Section
+					title="Open world sent to Story view"
+					note="world_fallback events, by reason: unsupported (the device is too weak, sent before anything loads), files (the world's files did not load), device (the 3D scene failed on the device)."
+					error={v.details.error}
+				>
+					<DetailTable rows={v.details.fallback} />
 				</Section>
 			</div>
 
