@@ -2,7 +2,7 @@
  "slug": "tipu-summer-palace-bengaluru",
  "name": "Tipu Sultan's Summer Palace",
  "place": "Bengaluru",
- "version": 1,
+ "version": 2,
  "blend": "E:/heritage_assets/tipu-summer-palace-bengaluru/output/blend/TSP_period_world.blend",
  "search_dirs": [
   "E:/heritage_assets/bangalore-fort/output"
@@ -66,7 +66,14 @@
      "rough": "C:/Users/Sambit/Claude/Projects/Epocheye/blender-photoreal/assets/textures/red_bricks_04/red_bricks_04_rough_2k.jpg",
      "scale": 0.6
     },
-    "PLAY_NOW_plaster": {
+    "PLAY_NOW_ceiling": {
+          "_note": "Today's bare timber ceiling. Poly Haven dark_planks (CC0), coloured from the project's teak. The plain timber material rendered as a featureless smear.",
+          "color": "E:/heritage_assets/tipu-summer-palace-bengaluru/output/tex/cc0/planks.jpg",
+          "normal": "E:/heritage_assets/tipu-summer-palace-bengaluru/output/tex/cc0/planks_n.jpg",
+          "orm": "E:/heritage_assets/tipu-summer-palace-bengaluru/output/tex/cc0/planks_orm.jpg",
+          "scale": 0.5
+        },
+        "PLAY_NOW_plaster": {
      "color": "E:/heritage_assets/tipu-summer-palace-bengaluru/output/tex/own_plaster_clean.jpg",
      "roughness": 0.85,
      "scale": 0.35
@@ -79,7 +86,8 @@
     "WALL_EXT_HUNTER1792__DECORATION-RECONSTRUCTED": "PLAY_NOW_plaster",
     "WALL_INT_MADDER__DECORATION-RECONSTRUCTED": "PLAY_NOW_plaster",
     "TSP_MAT_palace_lime_fresh": "PLAY_NOW_plaster",
-    "CEILING_PAINTED__PATTERN-CONFIRMED": "CEILING_TIMBER__CONFIRMED",
+    "CEILING_PAINTED__PATTERN-CONFIRMED": "PLAY_NOW_ceiling",
+        "CEILING_TIMBER__CONFIRMED": "PLAY_NOW_ceiling",
     "SHAFT_EXT_HUNTER1792__CONFIRMED-FOR-1792": "PILLAR_SHAFT_TIMBER__CONFIRMED",
     "SHAFT_EXT_GOLD_HUNTER1792__CONFIRMED-FOR-1792": "PILLAR_SHAFT_TIMBER__CONFIRMED",
     "ARCH_EXT_HUNTER1792__CONFIRMED-FOR-1792": "ENTABLATURE_TIMBER__CONFIRMED",
@@ -209,10 +217,11 @@
     -1,
     0.25
    ],
-   "samples": 128,
+   "samples": 512,
+   "_exposure_note": "Raised from 0.3 EV and 128 samples on 2026-11-28: the painted ceiling rendered black and the denoiser smeared it.",
    "exposure": {
-    "then": 0.3,
-    "now": 0.3
+    "then": 1.8,
+    "now": 1.8
    },
    "links": [
     "colonnade"
@@ -232,10 +241,11 @@
     1,
     0
    ],
-   "samples": 128,
+   "samples": 256,
+   "_exposure_note": "Raised from -1.6 EV and 128 samples on 2026-11-28 after test frames at 0 and +1.2 EV: the painted ceiling read dark.",
    "exposure": {
-    "then": -1.6,
-    "now": -1.6
+    "then": 0.0,
+    "now": 0.0
    },
    "links": [
     "colonnade-end",
@@ -257,10 +267,11 @@
     -1,
     -0.1
    ],
-   "samples": 128,
+   "samples": 256,
+   "_exposure_note": "Raised from -1.6 EV and 128 samples on 2026-11-28 after test frames at 0 and +1.2 EV: the painted ceiling read dark.",
    "exposure": {
-    "then": -1.6,
-    "now": -1.6
+    "then": 0.0,
+    "now": 0.0
    },
    "links": [
     "upper-hall"
@@ -281,10 +292,11 @@
     -0.71,
     0
    ],
-   "samples": 128,
+   "samples": 256,
+   "_exposure_note": "Raised from 0.5 EV and 128 samples on 2026-11-28: at +1.7 EV in test frames the room was still dark, like the hall before its fix.",
    "exposure": {
-    "then": 0.5,
-    "now": 0.5
+    "then": 2.2,
+    "now": 2.2
    },
    "links": [
     "upper-hall"

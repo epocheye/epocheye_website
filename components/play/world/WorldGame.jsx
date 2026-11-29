@@ -5,13 +5,14 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { startTransition, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Physics, useRapier } from "@react-three/rapier";
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 import { castYearVote, chapterProgress, choicePick, finishRun, setQuiet } from "@/lib/play/api";
 import { createNarrator, discoverVoices } from "@/lib/play/audio";
 import { loadSite, packUrls } from "@/lib/play/pack";
+import { recordWhere, WHERE_OPTIONS, WHERE_QUESTION, whereAnswered, whereAskAfter } from "@/lib/play/whereNext";
 import { orderSlots, pagedSentences, spokenFor, textFor } from "@/lib/play/story/engine";
 import { createAmbience } from "@/lib/play/world/ambience";
 import { createInput } from "@/lib/play/world/input";
@@ -174,6 +175,8 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 	const [fadingAll, setFadingAll] = useState(false); // the full reveal is playing
 	const [order, setOrder] = useState(null); // { beat, placed, miss }
 	const [panel, setPanel] = useState(null); // a card the player reads and closes: arrived, or restored
+	const [where, setWhere] = useState(null); // "Where do you want this next?" is up: "prologue" or "chapter1"
+	const [debugMode] = useState(() => new URLSearchParams(window.location.search).get("debug") === "1");
 
 	// Latest handlers for callbacks the runtime holds from its first frame.
 	const handlers = useRef({});
@@ -368,8 +371,17 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 		if (prev === state) return;
 		const list = missions.missions;
 		if (prev.phase === "intro" && state.phase === "play") chapterProgress(slug, list[state.mission]?.chapter, "start");
-		if (state.mission !== prev.mission || (state.phase === "done" && prev.phase !== "done")) chapterProgress(slug, list[prev.mission]?.chapter, "finish");
-	}, [state, missions, slug]);
+		if (state.mission !== prev.mission || (state.phase === "done" && prev.phase !== "done")) {
+			chapterProgress(slug, list[prev.mission]?.chapter, "finish");
+			// The Prologue or Chapter 1 has just ended: ask once where the player wants this next.
+			const at = whereAskAfter(list[prev.mission]?.chapter);
+			if (at && !debugMode && !whereAnswered(slug, at)) startTransition(() => setWhere(at));
+		}
+	}, [state, missions, slug, debugMode]);
+	const closeWhere = (choice) => {
+		recordWhere(slug, where, choice, "world");
+		setWhere(null);
+	};
 
 	// A new mission: set the era, restore what is done, and on a fresh load place the player.
 	const placed = useRef(false);
@@ -388,13 +400,14 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 	}, [loaded, state, missions, rt, voices]);
 
 	// A card on screen holds the player and is read first. What the objective does next waits for it.
-	const panelUp = !!panel;
+	const panelUp = !!panel || !!where;
 	const explaining = objective?.kind === "era" && !!objective.explain && !shifting;
 	useEffect(() => {
 		rt.hold("panel", panelUp || explaining);
 	}, [rt, panelUp, explaining]);
 	useEffect(() => {
 		rt.hold("intro", phase === "world" && state.phase === "intro");
+		rt.hold("title", phase !== "world");
 	}, [rt, phase, state.phase]);
 	useEffect(() => {
 		rt.setPlayerHidden(!!sketch);
@@ -673,6 +686,7 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 			skipStory: () => scripts.skipAll(),
 			interact: (p) => {
 				const now = performance.now();
+				if (where) return; // the question card is answered with its own buttons
 				// A card is closed first, whatever is behind it.
 				if (panel) {
 					if (now - readyAt.current > 500) setPanel(null);
@@ -729,7 +743,7 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 				if (p.kind === "record" && o.kind === "record" && o.record === p.id) readRecord(p.id);
 			},
 		};
-	}, [showFacts, missions, state, panel, wakeEra, doRestore, openSketch, climb, onLook, onLooked, rt, lineItem, scripts, beatItem, evidence, voices, holdFor, playStory]);
+	}, [showFacts, missions, state, panel, where, wakeEra, doRestore, openSketch, climb, onLook, onLooked, rt, lineItem, scripts, beatItem, evidence, voices, holdFor, playStory]);
 
 	const enter = useCallback(
 		(withSound) => {
@@ -785,29 +799,29 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 
 	return (
 		<main className="w-root">
-			{phase !== "title" ? (
-				<Canvas
-					className="w-canvas"
-					flat
-					shadows={preset.shadows}
-					dpr={[1, preset.dpr]}
-					gl={{ antialias: preset.antialias, powerPreference: "high-performance", stencil: false }}
-					camera={{ fov: 58, near: 0.15, far: preset.far, position: [0, 2, 10] }}
-					onCreated={({ gl }) => setInput(createInput(gl.domElement))}
-				>
-					<Suspense fallback={null}>
-						<Physics gravity={[0, 0, 0]} timeStep="vary">
-							{input ? <GameHost rt={rt} input={input} onReady={onReady} onProgress={setProgress} onError={onError} /> : null}
-						</Physics>
-					</Suspense>
-					{preset.bloom ? (
-						<EffectComposer multisampling={0} disableNormalPass>
-							<Bloom intensity={0.55} luminanceThreshold={0.78} luminanceSmoothing={0.2} mipmapBlur />
-							<Vignette eskil={false} offset={0.28} darkness={0.5} />
-						</EffectComposer>
-					) : null}
-				</Canvas>
-			) : null}
+			{/* The world starts downloading behind the title screen, so Play is quick. */}
+			<Canvas
+				className="w-canvas"
+				frameloop={phase === "title" ? "demand" : "always"}
+				flat
+				shadows={preset.shadows}
+				dpr={[1, preset.dpr]}
+				gl={{ antialias: preset.antialias, powerPreference: "high-performance", stencil: false }}
+				camera={{ fov: 58, near: 0.15, far: preset.far, position: [0, 2, 10] }}
+				onCreated={({ gl }) => setInput(createInput(gl.domElement))}
+			>
+				<Suspense fallback={null}>
+					<Physics gravity={[0, 0, 0]} timeStep="vary">
+						{input ? <GameHost rt={rt} input={input} onReady={onReady} onProgress={setProgress} onError={onError} /> : null}
+					</Physics>
+				</Suspense>
+				{preset.bloom ? (
+					<EffectComposer multisampling={0} disableNormalPass>
+						<Bloom intensity={0.28} luminanceThreshold={0.9} luminanceSmoothing={0.12} mipmapBlur />
+						<Vignette eskil={false} offset={0.32} darkness={0.3} />
+					</EffectComposer>
+				) : null}
+			</Canvas>
 			{pano ? (
 				<WorldPano
 					site={site}
@@ -893,6 +907,24 @@ function Game({ slug, packVersion, base, world, missions, site, story, presetId,
 					window.location.reload();
 				}}
 			/>
+			{where ? (
+				<div className="w-info w-where" role="dialog" aria-modal="true" aria-labelledby="w-where-h">
+					<div className="w-info-card">
+						<p className="w-info-kicker">One question</p>
+						<h2 id="w-where-h" className="w-info-title">{WHERE_QUESTION}</h2>
+						<div className="w-where-options">
+							{WHERE_OPTIONS.map((o) => (
+								<button key={o.id} type="button" className="w-btn is-hot" onClick={() => closeWhere(o.id)}>
+									{o.label}
+								</button>
+							))}
+							<button type="button" className="w-link w-where-skip" onClick={() => closeWhere("skip")}>
+								Not now
+							</button>
+						</div>
+					</div>
+				</div>
+			) : null}
 		</main>
 	);
 }

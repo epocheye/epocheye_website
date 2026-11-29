@@ -391,3 +391,21 @@ export function DebugSheet({ site, chapters, state, dispatch, onClose }) {
 		</Sheet>
 	);
 }
+
+// One question, after the Prologue and again after Chapter 1: where the player wants this next.
+export function WhereNextSheet({ question, options, onAnswer, onClose }) {
+	return (
+		<Sheet title={question} onClose={onClose}>
+			<div className="play-wherenext">
+				{options.map((o) => (
+					<Pill key={o.id} strong onClick={() => onAnswer(o.id)}>
+						{o.label}
+					</Pill>
+				))}
+				<Pill small onClick={onClose}>
+					Not now
+				</Pill>
+			</div>
+		</Sheet>
+	);
+}

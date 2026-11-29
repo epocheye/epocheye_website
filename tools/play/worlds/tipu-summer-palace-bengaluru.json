@@ -45,8 +45,9 @@
             "TSP_Palace_columns",
             "TSP_Palace_stairs_rebuilt"
           ],
-          "target_tris": 76000,
-          "detail_floor_tris": 64,
+          "target_tris": 120000,
+          "detail_floor_tris": 96,
+          "_tris_note": "Raised from 76000 and 64 on 2026-11-28: at 14% of its triangles the carved detail, the cusped arches above all, read as jagged steps.",
           "keep_piece_m": 2.5,
           "planar_merge": true,
           "drop_buried": true,
@@ -82,7 +83,7 @@
           "web": {
             "collide": true,
             "collide_min_area": 0.04,
-            "sizes": [1024, 3072]
+            "sizes": [2048, 3072]
           }
         },
         "near": {
@@ -539,7 +540,8 @@
       "kind": "figure",
       "_note": "The player wears the bearer's clothes (MPFB body, CC0; our own costume), with CC0 Quaternius clips retargeted by retarget_cc0.py. It replaced the bare library mannequin. Strides are measured by pack_actors.mjs.",
       "src": "E:/heritage_assets/tipu-summer-palace-bengaluru/assets/tsp_town/humans/bearer.glb",
-      "atlas": 1024,
+      "detail": 2,
+      "atlas": 2048,
       "clips": {
         "idle": "Idle_Loop",
         "walk": "Walk_Loop",
@@ -552,24 +554,28 @@
       "id": "bearer",
       "kind": "figure",
       "src": "E:/heritage_assets/tipu-summer-palace-bengaluru/assets/tsp_town/humans/bearer.glb",
+      "detail": 2,
       "atlas": 1024
     },
     {
       "id": "mysore_man",
       "kind": "figure",
       "src": "E:/heritage_assets/tipu-summer-palace-bengaluru/assets/tsp_town/humans/mysore_man.glb",
+      "detail": 2,
       "atlas": 1024
     },
     {
       "id": "merchant",
       "kind": "figure",
       "src": "E:/heritage_assets/tipu-summer-palace-bengaluru/assets/tsp_town/humans/merchant.glb",
+      "detail": 2,
       "atlas": 1024
     },
     {
       "id": "mysore_woman",
       "kind": "figure",
       "src": "E:/heritage_assets/tipu-summer-palace-bengaluru/assets/tsp_town/humans/mysore_woman.glb",
+      "detail": 2,
       "atlas": 1024
     },
     {
@@ -1326,6 +1332,31 @@
   },
   "today": {
     "_note": "Schematic. The palace in its garden, the Delhi Gate, plain city blocks. Street lines are not surveyed.",
+    "paths_note": "Sharp garden paths over the baked ground: measured from the today ground bake (court cell), drawn by lib/play/world/paths.js.",
+    "paths": [
+      {"kind": "stone", "rect": [-3.66, -73.0, 3.66, -3.0], "along": "y"},
+      {"kind": "laterite", "rect": [-2.68, -72.77, -0.62, -3.27], "along": "y"},
+      {"kind": "laterite", "rect": [0.64, -72.77, 2.7, -3.27], "along": "y"},
+      {"kind": "laterite", "rect": [-57.88, -16.18, -7.62, -13.14], "along": "x"},
+      {"kind": "laterite", "rect": [7.62, -16.18, 49.92, -13.14], "along": "x"}
+    ],
+    "garden_note": "Today's garden boxes from TSP_OFF_present_state (Garden_hedge, Garden_bed), measured in the palace file. The hedges are cut where the cross walk meets them (y -16.4 to -13.2); the file runs them straight through. Drawn by lib/play/world/garden.js.",
+    "garden": [
+      {"kind": "hedge", "rect": [-3.5, -73.0, -2.8, -16.4], "top": -0.24, "collide": true},
+      {"kind": "hedge", "rect": [-3.5, -13.2, -2.8, -3.2], "top": -0.24, "collide": true},
+      {"kind": "hedge", "rect": [2.8, -73.0, 3.5, -16.4], "top": -0.24, "collide": true},
+      {"kind": "hedge", "rect": [2.8, -13.2, 3.5, -3.2], "top": -0.24, "collide": true},
+      {"kind": "bed", "rect": [-7.65, -67.0, -3.85, -62.8], "top": -0.48},
+      {"kind": "bed", "rect": [3.85, -67.0, 7.65, -62.8], "top": -0.48},
+      {"kind": "bed", "rect": [-7.65, -54.89, -3.85, -50.69], "top": -0.48},
+      {"kind": "bed", "rect": [3.85, -54.89, 7.65, -50.69], "top": -0.48},
+      {"kind": "bed", "rect": [-7.65, -43.81, -3.85, -39.61], "top": -0.48},
+      {"kind": "bed", "rect": [3.85, -43.81, 7.65, -39.61], "top": -0.48},
+      {"kind": "bed", "rect": [-7.65, -31.6, -3.85, -27.4], "top": -0.48},
+      {"kind": "bed", "rect": [3.85, -31.6, 7.65, -27.4], "top": -0.48},
+      {"kind": "bed", "rect": [-7.65, -16.72, -3.85, -12.52], "top": -0.48},
+      {"kind": "bed", "rect": [3.85, -16.72, 7.65, -12.52], "top": -0.48}
+    ],
     "roads": [
       {
         "id": "gate_road",

@@ -63,7 +63,14 @@ def _gpu_busy_once():
     2026-11-16. If the driver does not report power, utilisation alone decides, as before."""
     for lock in GPU_LOCKS:
         if os.path.exists(lock):
-            return f"lock file present: {lock}"
+            # A wrapper that took the lock for this very run passes its exact text in EPOCHEYE_GPU_LOCK_TEXT.
+            mine = os.environ.get("EPOCHEYE_GPU_LOCK_TEXT")
+            try:
+                held = open(lock, encoding="utf-8").read()
+            except OSError:
+                held = None
+            if not (mine and held == mine):
+                return f"lock file present: {lock}"
     try:
         samples = []
         for _ in range(3):

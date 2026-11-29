@@ -197,6 +197,8 @@ const BODY_BUDGET = { head: 1300, hand: 700, forearm: 260, foot: 260, shin: 240,
 const LEG_ZONES = new Set(["thigh", "shin"]);
 const POKE_LEG = 0.03; // A leg in stride presses further into a hanging skirt than a shoulder into a shirt.
 const PART_BUDGET = { eye: 120, hair: 700, turban: 90, jewel: 28, cloth: 2100 };
+// A figure's "detail" in the world config scales every budget above, and its final triangle cap.
+let DETAIL = 1;
 // Where a player's camera can stand: all round, from a little below a figure's level to almost above it.
 const VIEW_DIRS = [];
 for (const [deg, count] of [[-25, 10], [0, 12], [25, 12], [50, 8], [80, 4]]) {
@@ -794,7 +796,7 @@ function simplifySkin(q, zones) {
 	const lock = new Uint8Array(q.n);
 	for (let v = 0; v < q.n; v++) if (zonesAt.get(id[v])?.size > 1) lock[v] = 1;
 	const out = [];
-	for (const [z, tris] of groups) out.push(...simplifyTris(q, tris, BODY_BUDGET[z] || 200, lock));
+	for (const [z, tris] of groups) out.push(...simplifyTris(q, tris, Math.round((BODY_BUDGET[z] || 200) * DETAIL), lock));
 	q.idx = out;
 }
 
@@ -814,9 +816,9 @@ function simplifyParts(parts, zones) {
 	const clothArea = cloth.reduce((s, q) => s + triArea(q), 0) || 1;
 	for (const q of parts) {
 		if (q.role === "skin") simplifySkin(q, zones);
-		else if (q.role === "cloth") q.idx = simplifyTris(q, q.idx, Math.max(60, Math.round((PART_BUDGET.cloth * triArea(q)) / clothArea)));
-		else if (q.role === "jewel") q.idx = simplifyTris(q, q.idx, PART_BUDGET.jewel, null, true);
-		else q.idx = simplifyTris(q, q.idx, PART_BUDGET[q.role] || 60);
+		else if (q.role === "cloth") q.idx = simplifyTris(q, q.idx, Math.max(60, Math.round((PART_BUDGET.cloth * DETAIL * triArea(q)) / clothArea)));
+		else if (q.role === "jewel") q.idx = simplifyTris(q, q.idx, Math.round(PART_BUDGET.jewel * DETAIL), null, true);
+		else q.idx = simplifyTris(q, q.idx, Math.round((PART_BUDGET[q.role] || 60) * DETAIL));
 	}
 }
 
@@ -1058,6 +1060,7 @@ function jointZones(joints) {
 }
 
 async function packFigure(spec) {
+	DETAIL = spec.detail || 1;
 	const motion = await loadMotion(spec.id);
 	const doc = await io().read(spec.src);
 	const root = doc.getRoot();
@@ -1197,7 +1200,7 @@ async function packPlayer(spec) {
 	}
 	// Measured planted-foot speeds at clip rate 1. The engine reads these so the feet do not skate.
 	if (spec.strides) (root.getDefaultScene() || root.listScenes()[0]).setExtras({ strides: spec.strides });
-	return finish(doc, path.join(OUT, `${spec.id}.glb`), spec.tris || 9000);
+	return finish(doc, path.join(OUT, `${spec.id}.glb`), Math.round((spec.tris || 9000) * DETAIL));
 }
 
 // A static model such as a cart: one mesh, one small texture.

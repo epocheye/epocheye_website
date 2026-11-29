@@ -4,11 +4,11 @@
   "slug": "tipu-summer-palace-bengaluru",
   "name": "Tipu Sultan's Summer Palace",
   "place": "Bengaluru",
-  "version": 1
+  "version": 2
  },
  "source": {
-  "site_json": "public/play/packs/tipu-summer-palace-bengaluru/v1/site.json",
-  "sha256": "26a5600279a7f477bb93756907367119dce7f9a60be162ff230c8bd0ca2d303e"
+  "site_json": "public/play/packs/tipu-summer-palace-bengaluru/v2/site.json",
+  "sha256": "da3880ce9027ac47c13f7227ee368c429d0029e656e9ed8a7fcfeaeab60322ff"
  },
  "lens": "traveller",
  "tiers": {
@@ -3038,7 +3038,7 @@
     "id": "e-hunter-north",
     "name": "Hunter's watercolour",
     "image": {
-     "src": "/play/packs/tipu-summer-palace-bengaluru/v1/evidence/e-hunter-north.webp",
+     "src": "/play/packs/tipu-summer-palace-bengaluru/v2/evidence/e-hunter-north.webp",
      "w": 1600,
      "h": 952,
      "credit": "Yale Center for British Art, Paul Mellon Collection, B1974.12.1168. Public domain (CC0)."
@@ -3157,7 +3157,7 @@
     "id": "e-hunter-north",
     "name": "Hunter's watercolour",
     "image": {
-     "src": "/play/packs/tipu-summer-palace-bengaluru/v1/evidence/e-hunter-north.webp",
+     "src": "/play/packs/tipu-summer-palace-bengaluru/v2/evidence/e-hunter-north.webp",
      "w": 1600,
      "h": 952,
      "credit": "Yale Center for British Art, Paul Mellon Collection, B1974.12.1168. Public domain (CC0)."
@@ -4068,7 +4068,7 @@
     "id": "e-front-today",
     "name": "The front today",
     "image": {
-     "src": "/play/packs/tipu-summer-palace-bengaluru/v1/evidence/e-front-today.webp",
+     "src": "/play/packs/tipu-summer-palace-bengaluru/v2/evidence/e-front-today.webp",
      "w": 1600,
      "h": 791,
      "credit": "Photograph: Epocheye, September 2026."
@@ -4187,7 +4187,7 @@
     "id": "e-front-today",
     "name": "The front today",
     "image": {
-     "src": "/play/packs/tipu-summer-palace-bengaluru/v1/evidence/e-front-today.webp",
+     "src": "/play/packs/tipu-summer-palace-bengaluru/v2/evidence/e-front-today.webp",
      "w": 1600,
      "h": 791,
      "credit": "Photograph: Epocheye, September 2026."
@@ -5673,7 +5673,7 @@
     "id": "e-paint-wall",
     "name": "Paint on a wall",
     "image": {
-     "src": "/play/packs/tipu-summer-palace-bengaluru/v1/evidence/e-paint-wall.webp",
+     "src": "/play/packs/tipu-summer-palace-bengaluru/v2/evidence/e-paint-wall.webp",
      "w": 736,
      "h": 1600,
      "credit": "Photograph: Epocheye, September 2026."
@@ -5793,7 +5793,7 @@
     "id": "e-paint-wall",
     "name": "Paint on a wall",
     "image": {
-     "src": "/play/packs/tipu-summer-palace-bengaluru/v1/evidence/e-paint-wall.webp",
+     "src": "/play/packs/tipu-summer-palace-bengaluru/v2/evidence/e-paint-wall.webp",
      "w": 736,
      "h": 1600,
      "credit": "Photograph: Epocheye, September 2026."
@@ -5912,7 +5912,7 @@
     "id": "e-paint-ceiling",
     "name": "Paint on a ceiling",
     "image": {
-     "src": "/play/packs/tipu-summer-palace-bengaluru/v1/evidence/e-paint-ceiling.webp",
+     "src": "/play/packs/tipu-summer-palace-bengaluru/v2/evidence/e-paint-ceiling.webp",
      "w": 1600,
      "h": 736,
      "credit": "Photograph: Epocheye, September 2026."
@@ -6032,7 +6032,7 @@
     "id": "e-paint-ceiling",
     "name": "Paint on a ceiling",
     "image": {
-     "src": "/play/packs/tipu-summer-palace-bengaluru/v1/evidence/e-paint-ceiling.webp",
+     "src": "/play/packs/tipu-summer-palace-bengaluru/v2/evidence/e-paint-ceiling.webp",
      "w": 1600,
      "h": 736,
      "credit": "Photograph: Epocheye, September 2026."
@@ -6151,7 +6151,7 @@
     "id": "e-paint-niche",
     "name": "Paint in a niche",
     "image": {
-     "src": "/play/packs/tipu-summer-palace-bengaluru/v1/evidence/e-paint-wall.webp",
+     "src": "/play/packs/tipu-summer-palace-bengaluru/v2/evidence/e-paint-wall.webp",
      "w": 736,
      "h": 1600,
      "credit": "Photograph: Epocheye, September 2026."
