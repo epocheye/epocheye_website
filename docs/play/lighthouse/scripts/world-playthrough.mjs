@@ -542,6 +542,12 @@ try {
 		await sleep(500);
 	}
 	await sleep(recordTo ? 3200 : 300);
+	// The end card with the next site, locked.
+	if (done && shotsDir) {
+		await sleep(1200);
+		await page.screenshot({ path: join(shotsDir, `${profile}_done.jpg`), type: "jpeg", quality: 84 });
+	}
+	out.locked_next = await page.evaluate(() => document.querySelector(".locked-next-name")?.textContent || null);
 	const res = await page.evaluate(() => {
 		const b = window.__bot;
 		const f = b.frames.filter((x) => x < 1000).sort((p, q) => p - q);

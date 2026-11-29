@@ -437,6 +437,14 @@ while (guard++ < 2500) {
 await page.waitForSelector(".play-end", { timeout: 30000 });
 await sleep(1500);
 await snapshot("end");
+// The next site, locked, below the list: scrolled into view for its picture.
+report.lockedNext = await page.evaluate(() => {
+	const el = document.querySelector(".locked-next");
+	el?.scrollIntoView({ block: "center" });
+	return el?.querySelector(".locked-next-name")?.textContent || null;
+});
+await sleep(600);
+await snapshot("end-locked-next");
 await layoutChecks("end");
 report.reachedEnd = !!(await page.$(".play-end"));
 report.endButtons = await page.$$eval(".play-end-actions .play-pill", (x) => x.map((b) => b.textContent.trim()));
@@ -451,7 +459,7 @@ const summary = {
 	notReachable: report.notReachable, noFocusRing: report.noFocusRing, sheet: report.sheet,
 	smallTargets: report.smallTargets, primaryInUpperHalf: report.upperHalf, horizontalScroll: report.hscroll,
 	contrastMin: report.contrast.reduce((m, c) => (m == null || c.ratio < m.ratio ? c : m), null), contrast: report.contrast,
-	animations: report.animations, counts: report.counts, endButtons: report.endButtons, whereNext: report.whereNext ?? [],
+	animations: report.animations, counts: report.counts, endButtons: report.endButtons, lockedNext: report.lockedNext ?? null, whereNext: report.whereNext ?? [],
 	markerOnPanel: report.markerOnPanel, doubledStops: report.doubledStops, goToOpens: report.goToOpens, nothingMoreHints: report.hints,
 };
 console.log(JSON.stringify(summary, null, 1));

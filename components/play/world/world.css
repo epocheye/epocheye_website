@@ -553,3 +553,6 @@
 .w-where-options { display: grid; gap: 10px; width: 100%; margin-top: 6px; }
 .w-where-options .w-btn { width: 100%; white-space: normal; }
 .w-where-skip { justify-self: center; padding: 8px; border: 0; background: none; }
+
+/* Solid: the mission card behind would show through and muddy the question. */
+.w-where .w-info-card { justify-items: stretch; background: var(--w-ink); }

@@ -1,5 +1,9 @@
 # Epocheye Play: status
 
+## The next site, locked (2026-11-29, live)
+
+Both end screens now close on Konark Sun Temple, locked: a dim picture of its scan, "You cannot play it yet", Share and Get in a week early. Story view and the open world (PC and phone settings) play through to it with no errors on a build with no database.
+
 ## Polish before promotion (2026-11-28, branch `feat/play-polish`, not pushed)
 
 Done locally and tested on a production build. Nothing is committed or pushed yet.

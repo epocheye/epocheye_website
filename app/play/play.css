@@ -2074,3 +2074,80 @@
 .play-wherenext { display: grid; gap: 10px; }
 .play-wherenext .play-pill { justify-content: center; width: 100%; min-height: 48px; text-align: center; white-space: normal; }
 .play-wherenext .play-pill.is-small { justify-self: center; width: auto; min-height: 36px; }
+
+/* ---- The next site, locked (components/play/LockedNext.jsx): the cliffhanger at the end of a
+   story. A dim picture of its scan, a lock, its name, and two ways on. */
+.locked-next {
+	display: grid;
+	overflow: hidden;
+	width: 100%;
+	margin: 22px 0 8px;
+	border: 1px solid var(--play-rule-strong);
+	border-radius: 14px;
+	background: #0b0b0b;
+	text-align: left;
+}
+.locked-next-pic {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	background: radial-gradient(ellipse at 50% 60%, rgba(255, 214, 140, 0.12), transparent 70%), #080808;
+}
+.locked-next-pic img { object-fit: cover; filter: blur(1.2px); opacity: 0.85; }
+.locked-next-pic::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to bottom, rgba(8, 8, 8, 0) 45%, #0b0b0b 100%);
+}
+.locked-next-lock {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px 6px 9px;
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	border-radius: 999px;
+	background: rgba(8, 8, 8, 0.6);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+}
+.locked-next-body { display: grid; gap: 6px; padding: 4px 18px 18px; }
+.locked-next-kicker { margin: 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--play-dim); }
+.locked-next-name { margin: 0; font-family: var(--play-display); font-size: clamp(24px, 6vw, 32px); font-weight: 600; line-height: 1.08; color: #fff; }
+.locked-next-line { margin: 0; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, 0.75); }
+.locked-next-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.locked-next-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0 20px;
+	border: 1px solid var(--play-rule-strong);
+	border-radius: 999px;
+	background: rgba(8, 8, 8, 0.35);
+	color: #fff;
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+	transition: border-color 0.3s var(--play-ease), background-color 0.3s var(--play-ease), color 0.3s var(--play-ease);
+}
+.locked-next-btn:hover { border-color: #fff; }
+.locked-next-btn.is-hot { border-color: #fff; background: #fff; color: #080808; font-weight: 600; }
+.locked-next-btn.is-hot:hover { background: rgba(255, 255, 255, 0.85); }
+.locked-next-note { margin: 4px 0 0; font-size: 13px; color: var(--play-dim); }
+
+/* In the open world: the world's gold, square corners, centred under the title. */
+.locked-next.is-world { width: min(520px, 100%); margin: 6px auto; border-color: var(--w-gold, #ffd23f); border-radius: 6px; background: var(--w-panel, rgba(10, 10, 12, 0.92)); }
+.locked-next.is-world .locked-next-lock { border-color: var(--w-gold, #ffd23f); border-radius: 6px; color: var(--w-gold, #ffd23f); }
+.locked-next.is-world .locked-next-kicker { font-weight: 700; color: var(--w-gold, #ffd23f); }
+.locked-next.is-world .locked-next-name { font-family: var(--w-display, var(--play-display)); font-weight: 800; text-transform: uppercase; }
+.locked-next.is-world .locked-next-btn { border-radius: 6px; font-weight: 600; }
+.locked-next.is-world .locked-next-btn.is-hot { border-color: var(--w-gold, #ffd23f); background: var(--w-gold, #ffd23f); color: #0a0a0c; }

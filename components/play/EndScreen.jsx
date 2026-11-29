@@ -82,7 +82,7 @@ export default function EndScreen({ slug, version, view, game, voteOptions = [] 
 			<div ref={home} className="play-end-scroll" tabIndex={-1} data-focus-home="">
 				<KnowCard view={view} />
 				{vote ? <YearVoteShares slug={slug} vote={vote} options={voteOptions} /> : null}
-				<EndExtras slug={slug} />
+				<EndExtras slug={slug} name={view.siteName} />
 			</div>
 			<div className="play-end-actions">
 				<Pill strong onClick={share}>
