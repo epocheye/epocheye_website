@@ -505,6 +505,7 @@ try {
 	out.by_type_kb = Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, Math.round(v / 1024)]));
 	if (isPhone) await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
 
+	const whereNext = [];
 	const deadline = Date.now() + Number(process.env.WORLD_MAX_MS || (isPhone ? 2400000 : 1500000));
 	let done = false;
 	let shot = !process.env.WORLD_SHOT;
@@ -523,6 +524,14 @@ try {
 				await page.screenshot({ path: join(shotsDir, `${profile}_${want[2]}.jpg`), type: "jpeg", quality: 84 });
 				await page.evaluate(() => { window.__bot.pause = false; });
 			}
+		}
+		// "Where do you want this next?" (only without ?debug=1): note it, keep a picture, answer it.
+		if (await page.$(".w-where")) {
+			const wn = await page.evaluate(() => document.querySelector(".w-where h2")?.textContent || "");
+			whereNext.push(wn);
+			if (shotsDir) await page.screenshot({ path: join(shotsDir, `${profile}_where_next_${whereNext.length}.jpg`), type: "jpeg", quality: 84 });
+			await page.click(".w-where .w-btn");
+			await sleep(400);
 		}
 		// One frame of the past era's HUD and minimap, for the proof.
 		if (!shot && (await page.evaluate(() => window.__playWorld?.objective?.kind === "ride"))) {
@@ -562,7 +571,7 @@ try {
 			gpu: dbg ? info.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : null,
 		};
 	});
-	Object.assign(out, res, { completed: !!done, total_mb: +(bytes / 1048576).toFixed(2), errors: [...new Set(errors)].slice(0, 6), api_failed_softly: [...new Set(apiFailures)] });
+	Object.assign(out, res, { completed: !!done, where_next: whereNext, total_mb: +(bytes / 1048576).toFixed(2), errors: [...new Set(errors)].slice(0, 6), api_failed_softly: [...new Set(apiFailures)] });
 } finally {
 	if (ticker) clearInterval(ticker);
 	if (ffmpeg) {

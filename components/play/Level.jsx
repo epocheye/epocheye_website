@@ -5,7 +5,7 @@
 // No site-specific code: everything shown comes from site.json.
 
 import Link from "next/link";
-import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
+import { startTransition, useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
 import {
 	currentStep, initialState, orderSlots, pagedSentences, reduce, restore as restoreSave, restoredBefore, revealedBefore, saveKey, serialise,
 	spokenFor, textFor,
@@ -19,7 +19,8 @@ import { usePlayFeatures } from "@/components/play/PlayFeatures";
 import StoryPanel from "@/components/play/StoryPanel";
 import EndScreen, { endView } from "@/components/play/EndScreen";
 import { voteOptionsOf } from "@/components/play/YearVoteShares";
-import { ChaptersSheet, CreditsSheet, DebugSheet, EvidenceSheet, NoteSheet, SourcesSheet } from "@/components/play/LevelSheets";
+import { ChaptersSheet, CreditsSheet, DebugSheet, EvidenceSheet, NoteSheet, SourcesSheet, WhereNextSheet } from "@/components/play/LevelSheets";
+import { recordWhere, WHERE_OPTIONS, WHERE_QUESTION, whereAnswered, whereAskAfter } from "@/lib/play/whereNext";
 import PanoViewer from "@/components/play/engine/PanoViewer";
 
 // The panorama engine is part of the level's first scripts, not loaded on demand: the first view
@@ -331,7 +332,7 @@ export default function Level({ slug, version, site, chapters, urls, startChapte
 	const [voice, setVoice] = useState({ checked: false, id: null, clips: null });
 	const [readyKey, setReadyKey] = useState("");
 	const [seg, setSeg] = useState({ key: "", i: 0 }); // which segment of the current telling has started
-	const [sheet, setSheet] = useState(null); // null | "chapters" | "credits" | "note" | "evidence" | "debug" | { beat }
+	const [sheet, setSheet] = useState(null); // null | "chapters" | "credits" | "note" | "evidence" | "debug" | { beat } | { where }
 	// PLAY_NARRATION off (lib/play/features.js): no Sound button, so sound is never on and no clip
 	// is fetched. The directed pauses still run on reading time.
 	const { narration } = usePlayFeatures();
@@ -415,7 +416,11 @@ export default function Level({ slug, version, site, chapters, urls, startChapte
 		const prev = reported.current;
 		reported.current = g;
 		reportGame(prev, g, { slug, chapters, screen });
-	}, [g, slug, chapters, screen]);
+		// The Prologue or Chapter 1 has just ended: ask once where the player wants this next.
+		if (!prev || debug) return;
+		const at = g.chaptersDone.filter((id) => !prev.chaptersDone.includes(id)).map(whereAskAfter).find(Boolean);
+		if (at && !whereAnswered(slug, at)) startTransition(() => setSheet((open) => open ?? { where: at }));
+	}, [g, slug, chapters, screen, debug]);
 
 	// The full reveal. While the picture crossfades nothing is said. Once it has settled the
 	// silence holds a little longer, then the story moves on by itself.
@@ -530,6 +535,11 @@ export default function Level({ slug, version, site, chapters, urls, startChapte
 
 	const closeSheet = () => {
 		if (sheet === "note") dispatch({ type: "note" });
+		if (sheet?.where) recordWhere(slug, sheet.where, "skip", "story");
+		setSheet(null);
+	};
+	const answerWhere = (choice) => {
+		recordWhere(slug, sheet?.where, choice, "story");
 		setSheet(null);
 	};
 
@@ -638,7 +648,8 @@ export default function Level({ slug, version, site, chapters, urls, startChapte
 			{sheet === "note" ? <NoteSheet site={site} chapter={chapter} lens={lens} onClose={closeSheet} /> : null}
 			{sheet === "evidence" ? <EvidenceSheet site={site} chapters={chapters} state={s} dispatch={dispatch} onClose={closeSheet} /> : null}
 			{sheet === "debug" ? <DebugSheet site={site} chapters={chapters} state={s} dispatch={dispatch} onClose={closeSheet} /> : null}
-			{sheet && typeof sheet === "object" ? <SourcesSheet site={site} beat={sheet.beat} onClose={closeSheet} /> : null}
+			{sheet?.beat ? <SourcesSheet site={site} beat={sheet.beat} onClose={closeSheet} /> : null}
+			{sheet?.where ? <WhereNextSheet question={WHERE_QUESTION} options={WHERE_OPTIONS} onAnswer={answerWhere} onClose={closeSheet} /> : null}
 		</div>
 	);
 }

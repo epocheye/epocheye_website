@@ -1,7 +1,8 @@
 "use client";
 
-// Added to the end card: the offer to open the next site a week early (by email), and a compact
-// board for this site with a link to all the boards. Generic text only: the site name is data.
+// Added to the end card: reasons to come back (the daily puzzle and the vote for the next site),
+// the offer to open the next site a week early (by email), and a compact board for this site with
+// a link to all the boards. Generic text only: the site name is data.
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -9,6 +10,7 @@ import { emailStatus } from "@/lib/play/community";
 import EmailSheet from "@/components/play/EmailSheet";
 import Leaderboard from "@/components/play/sites/Leaderboard";
 import { usePlayFeatures } from "@/components/play/PlayFeatures";
+import { flush, track } from "@/lib/play/api";
 import { Pill } from "@/components/play/ui";
 import "@/components/play/sites/community.css";
 
@@ -30,9 +32,29 @@ export default function EndExtras({ slug }) {
 		};
 	}, [features.email]);
 
-	if (!features.email && !features.leaderboards) return null;
+	if (!features.email && !features.leaderboards && !features.daily && !features.vote) return null;
+	const cta = (which) => () => {
+		track("cta_click", { site: slug, props: { cta: which } });
+		flush();
+	};
 	return (
 		<div className="play-end-extra">
+			{features.daily ? (
+				<div className="play-end-early">
+					<p>A new puzzle every day. Keep your streak going.</p>
+					<Pill small as={Link} href="/play/daily" onClick={cta("daily")}>
+						Today&apos;s puzzle
+					</Pill>
+				</div>
+			) : null}
+			{features.vote ? (
+				<div className="play-end-early">
+					<p>Choose which place we bring back next.</p>
+					<Pill small as={Link} href="/play/vote" onClick={cta("vote")}>
+						Vote
+					</Pill>
+				</div>
+			) : null}
 			{features.email && email === "none" ? (
 				<div className="play-end-early">
 					<p>Play the next site a week before everyone else.</p>

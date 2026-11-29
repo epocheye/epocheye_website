@@ -11,6 +11,8 @@ import { textFor } from "@/lib/play/story/engine";
 import { eraProfile, stepOf } from "@/lib/play/world/missions";
 import { PRESETS } from "@/lib/play/world/quality";
 import { Switch } from "@/components/play/ui";
+import { usePlayFeatures } from "@/components/play/PlayFeatures";
+import { flush, track } from "@/lib/play/api";
 
 const OrderBoard = dynamic(() => import("@/components/play/OrderBoard"), { ssr: false });
 const WorldEnding = dynamic(() => import("@/components/play/world/WorldEnding"), { ssr: false });
@@ -285,6 +287,53 @@ function Chip({ chip }) {
 // The story's proof switch, for its label once its own objective has passed.
 const findProof = (story) => story.chapters.flatMap((c) => c.beats).find((b) => b.type === "proof") || null;
 
+// The end of the whole story: something to share, and reasons to come back, not a dead stop.
+function StoryDone({ slug, site, missions, onReplay }) {
+	const features = usePlayFeatures();
+	const [note, setNote] = useState("");
+	const cta = (which) => () => {
+		track("cta_click", { site: slug, props: { cta: which, view: "world" } });
+		flush();
+	};
+	const share = async () => {
+		const url = `${window.location.origin}/play/${slug}/world`;
+		const text = `I walked ${site.name} as it was in 1791 and put it back, using only what can be proved. Your turn.`;
+		track("share", { site: slug, props: { what: "world" } });
+		flush();
+		if (navigator.share) {
+			try {
+				await navigator.share({ title: missions.title || site.name, text, url });
+				return;
+			} catch (err) {
+				if (err?.name === "AbortError") return;
+			}
+		}
+		try {
+			await navigator.clipboard.writeText(`${text} ${url}`);
+			setNote("Link copied. Paste it anywhere.");
+		} catch {
+			setNote(url);
+		}
+	};
+	return (
+		<div className="w-title is-over w-done">
+			<p className="w-kicker">Story complete</p>
+			<h2 className="w-title-h">{missions.title || "The end"}</h2>
+			<p className="w-title-sub">You proved what this palace was, and put it back.</p>
+			<div className="w-title-actions">
+				<button type="button" className="w-btn is-hot" onClick={share}>Share it</button>
+				{features.daily ? <Link className="w-btn" href="/play/daily" onClick={cta("daily")}>Today&apos;s puzzle</Link> : null}
+				{features.vote ? <Link className="w-btn" href="/play/vote" onClick={cta("vote")}>Vote for the next place</Link> : null}
+			</div>
+			{note ? <p className="w-title-sub" role="status">{note}</p> : <p className="w-title-sub w-done-why">A new puzzle every day, and you choose which place we bring back next.</p>}
+			<div className="w-title-actions">
+				<button type="button" className="w-btn" onClick={onReplay}>Play again</button>
+				<Link className="w-btn" href={`/play/${slug}?view=story`}>Open Story view</Link>
+			</div>
+		</div>
+	);
+}
+
 export default function WorldHud(p) {
 	const { slug, rt, world, missions, site, packVersion, packFile, input, touch, phase, progress, state, mission, objective, prompt, riding, line, card, note, choice, shifting, restoring, talking, sound, presetId, pano, sketch, lookHeld, order, missionChip, liveBeat, panel } = p;
 	const [menu, setMenu] = useState(false);
@@ -342,7 +391,7 @@ export default function WorldHud(p) {
 			{touch && !pano ? <LookPad input={input} /> : null}
 			{pano ? null : <Minimap rt={rt} world={world} inPast={inPast} />}
 			{objective ? (
-				<div className={`w-objective${line ? " is-compact" : ""}`} aria-live="polite">
+				<div className={`w-objective${line ? " is-compact" : ""}${inPast ? "" : " is-today"}`} aria-live="polite">
 					<span className="w-objective-era">{inPast ? era : "Today"}</span>
 					<span className="w-objective-body">
 						<span className="w-objective-text">{objective.text}</span>
@@ -533,17 +582,7 @@ export default function WorldHud(p) {
 				</button>
 			) : null}
 
-			{state.phase === "done" ? (
-				<div className="w-title is-over">
-					<p className="w-kicker">The end of the story</p>
-					<h2 className="w-title-h">{missions.title || "The end"}</h2>
-					<p className="w-title-sub">You have played every mission.</p>
-					<div className="w-title-actions">
-						<button type="button" className="w-btn is-hot" onClick={p.onReplay}>Play again</button>
-						<Link className="w-btn" href={`/play/${slug}?view=story`}>Open Story view</Link>
-					</div>
-				</div>
-			) : null}
+			{state.phase === "done" ? <StoryDone slug={slug} site={site} missions={missions} onReplay={p.onReplay} /> : null}
 		</div>
 	);
 }

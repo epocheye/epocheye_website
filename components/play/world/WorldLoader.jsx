@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 const WorldGame = dynamic(() => import("@/components/play/world/WorldGame"), {
 	ssr: false,
 	loading: () => (
-		<main style={{ position: "fixed", inset: 0, display: "grid", placeContent: "center", background: "#150b18", color: "#fff" }}>
+		<main style={{ position: "fixed", inset: 0, display: "grid", placeContent: "center", background: "#0a0a0c", color: "#fff" }}>
 			<p role="status">Loading the world</p>
 		</main>
 	),

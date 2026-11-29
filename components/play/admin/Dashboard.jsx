@@ -124,6 +124,21 @@ export default function Dashboard({ v }) {
 				)}
 			</Section>
 
+			<Section title="Where do you want this next?" note="Asked after the Prologue and again after Chapter 1, in Story view and the open world. Answers are where_next events; a player who answers both times counts in both columns." error={v.whereNext.error}>
+				{v.whereNext.rows.length ? (
+					<BarTable
+						rows={v.whereNext.rows}
+						columns={[
+							{ key: "label", label: "Answer" },
+							{ key: "prologue", label: "After Prologue", align: "right", render: (r) => fmt(r.prologue) },
+							{ key: "chapter1", label: "After Chapter 1", align: "right", render: (r) => fmt(r.chapter1) },
+						]}
+					/>
+				) : (
+					<Empty />
+				)}
+			</Section>
+
 			<div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
 				<Section title="Proof toggle" note="Players who pressed it, and how often it went on and off. Of completed is against players who completed the level." error={v.proof.error}>
 					<BarTable

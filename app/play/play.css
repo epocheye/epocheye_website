@@ -2069,3 +2069,8 @@
 .play-end-scroll > .play-shares {
 	margin-top: 26px;
 }
+
+/* "Where do you want this next?": three full-width answers, then a quiet way out. */
+.play-wherenext { display: grid; gap: 10px; }
+.play-wherenext .play-pill { justify-content: center; width: 100%; min-height: 48px; text-align: center; white-space: normal; }
+.play-wherenext .play-pill.is-small { justify-self: center; width: auto; min-height: 36px; }

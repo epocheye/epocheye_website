@@ -1,5 +1,27 @@
 # Epocheye Play: status
 
+## Polish before promotion (2026-11-28, branch `feat/play-polish`, not pushed)
+
+Done locally and tested on a production build. Nothing is committed or pushed yet.
+
+- **Chapter 3 ceiling.** The hall was re-rendered brighter and cleaner. Today's ceilings in every room are bare timber planks instead of a dark smear. The upper hall, balcony and corner room were re-rendered brighter in both eras. Story pack is now `v2`.
+- **/preorder.** The Diwali promise is gone (31 December 2026 or a full refund).
+- **"Where do you want this next?"** Asked after the Prologue and after Chapter 1, in both views. Answers are on the admin dashboard.
+- **The ending.** Share, Today's puzzle and Vote for the next place, then Play again.
+- **The model (open world).** Real 3D hedges and flower beds, painted city buildings, mown lawn, less smeared 1791 earth, lifted shade under the palace eaves, a palace with twice the carved detail, and people at twice the detail.
+- **Fonts and colours** (2026-11-25): Saira everywhere in the world, solid panels, sharper colour.
+
+| Test (production build, this PC) | Result |
+|---|---|
+| World, PC settings | all 6 missions, 0 stuck, 59.5 fps |
+| World, phone settings | all 6 missions, 0 stuck, 39.6 fps average over the run (42.3 this morning before the model work); 55 to 56 fps standing at the palace and in the 1791 court |
+| Story view | reaches the end, the question asked twice, no errors |
+| Rides | every check passed |
+| Phone first playable | 4.06 MB |
+| `npm run lint` | 0 errors |
+
+Open: the phone run average is below the 56 fps measured on 2026-11-25; the drop came with the faster-loading change and the sharper phone atlas, before today's model work. Screenshots: `docs/play/shots_2026-11-28/`.
+
 ## Open world: merged and live (2026-11-25)
 
 GATE 3 was answered on 2026-11-25: "Merge it". `feat/open-world` is merged into `main` (merge commit `daeb6a5`) and the open world is live at https://www.epocheye.com/play/tipu-summer-palace-bengaluru/world. `/play/<slug>` still opens Story view.

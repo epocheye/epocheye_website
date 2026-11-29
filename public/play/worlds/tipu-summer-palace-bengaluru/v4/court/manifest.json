@@ -2,7 +2,7 @@
  "cell": "court",
  "groups": {
   "palace": {
-   "tris": 63863,
+   "tris": 89238,
    "min": [
     -21.941999435424805,
     -1.7999999523162842,
@@ -11,7 +11,7 @@
    "max": [
     12.543000221252441,
     24.06800079345703,
-    8.050999641418457
+    8.053999900817871
    ]
   },
   "near": {
@@ -89,27 +89,27 @@
    1024
   ],
   "palace_now": [
-   1024,
+   2048,
    3072
   ]
  },
  "bytes": {
-  "palace.glb": 717152,
+  "palace.glb": 893780,
   "near.glb": 123156,
   "far.glb": 150820,
   "fort.glb": 45676,
   "ground.glb": 7696,
-  "tex/far_then_512.ktx2": 67847,
-  "tex/far_then_1024.ktx2": 192841,
-  "tex/fort_then_256.ktx2": 18175,
-  "tex/fort_then_512.ktx2": 60370,
-  "tex/ground_now_1024.ktx2": 138421,
-  "tex/ground_now_2048.ktx2": 410251,
-  "tex/ground_then_1024.ktx2": 186841,
-  "tex/ground_then_2048.ktx2": 650342,
-  "tex/near_then_512.ktx2": 57003,
-  "tex/near_then_1024.ktx2": 148711,
-  "tex/palace_now_1024.ktx2": 165078,
-  "tex/palace_now_3072.ktx2": 1085743
+  "tex/far_then_512.ktx2": 67413,
+  "tex/far_then_1024.ktx2": 187763,
+  "tex/fort_then_256.ktx2": 17822,
+  "tex/fort_then_512.ktx2": 58533,
+  "tex/ground_now_1024.ktx2": 143102,
+  "tex/ground_now_2048.ktx2": 420231,
+  "tex/ground_then_1024.ktx2": 190207,
+  "tex/ground_then_2048.ktx2": 660029,
+  "tex/near_then_512.ktx2": 56147,
+  "tex/near_then_1024.ktx2": 146297,
+  "tex/palace_now_2048.ktx2": 543891,
+  "tex/palace_now_3072.ktx2": 1104873
  }
 }

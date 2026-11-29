@@ -275,6 +275,19 @@ let guard = 0;
 let last = "";
 let same = 0;
 while (guard++ < 2500) {
+	// "Where do you want this next?" after the Prologue and Chapter 1: answer it and go on.
+	const asked = await page.evaluate(() => {
+		const q = document.querySelector(".play-wherenext .play-pill");
+		if (!q) return null;
+		const title = document.querySelector(".play-sheet h2, .play-sheet [id]")?.textContent?.trim() || "";
+		q.click();
+		return title;
+	});
+	if (asked !== null) {
+		(report.whereNext ??= []).push(asked);
+		await sleep(400);
+		continue;
+	}
 	const k = await kind();
 	if (k === "end") break;
 	if (!k) {
@@ -438,7 +451,7 @@ const summary = {
 	notReachable: report.notReachable, noFocusRing: report.noFocusRing, sheet: report.sheet,
 	smallTargets: report.smallTargets, primaryInUpperHalf: report.upperHalf, horizontalScroll: report.hscroll,
 	contrastMin: report.contrast.reduce((m, c) => (m == null || c.ratio < m.ratio ? c : m), null), contrast: report.contrast,
-	animations: report.animations, counts: report.counts, endButtons: report.endButtons,
+	animations: report.animations, counts: report.counts, endButtons: report.endButtons, whereNext: report.whereNext ?? [],
 	markerOnPanel: report.markerOnPanel, doubledStops: report.doubledStops, goToOpens: report.goToOpens, nothingMoreHints: report.hints,
 };
 console.log(JSON.stringify(summary, null, 1));

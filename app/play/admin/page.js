@@ -52,6 +52,21 @@ function duration(s) {
 }
 
 // Behind the same admin check as /admin, before anything is read or rendered.
+// "Where do you want this next?": players per answer, split by where in the story it was asked.
+const WHERE_LABELS = { home: "From home, more places like this", site: "On my phone, at the real site", both: "Both", skip: "Not now" };
+function whereNextRows(rows = []) {
+	const by = new Map();
+	for (const r of rows) {
+		const k = r.choice || "skip";
+		const e = by.get(k) || { key: k, label: WHERE_LABELS[k] || k, prologue: 0, chapter1: 0, value: 0 };
+		if (r.at === "prologue") e.prologue += r.players;
+		if (r.at === "chapter1") e.chapter1 += r.players;
+		e.value += r.players;
+		by.set(k, e);
+	}
+	return barRows(Object.keys(WHERE_LABELS).filter((k) => by.has(k)).map((k) => by.get(k)));
+}
+
 export default async function PlayAdminPage({ searchParams }) {
 	const auth = await verifyAdminJWT();
 	if (!auth.ok) redirect("/admin/login");
@@ -127,6 +142,7 @@ export default async function PlayAdminPage({ searchParams }) {
 			rows: barRows((stats.proof.rows || []).map((r) => ({ ...r, name: siteName(r.site), ofComplete: pct(r.players, completeBySite.get(r.site) || 0), value: r.players }))),
 		},
 		yearVotes: { error: stats.yearVotes.error, items: yearItems },
+		whereNext: { error: stats.whereNext.error, rows: whereNextRows(stats.whereNext.rows) },
 		details: { error: stats.details.error, share: detailsOf(["share"]), email: detailsOf(["email_given", "unlock"]), cta: detailsOf(["cta_click"]) },
 		emailsError: stats.emailsStored.error,
 		daily,
