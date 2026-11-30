@@ -1,5 +1,12 @@
 # Epocheye Play: status
 
+## The /play page and analytics (2026-11-30)
+
+- **/play** has a new design (see DECISIONS.md). Checked at five sizes with `docs/play/lighthouse/scripts/play-home.mjs`.
+- **Analytics on.** Play events (Neon, /play/admin), Vercel Web Analytics, and Vercel Speed Insights (new).
+- **Google Analytics** is wired and waits for NEXT_PUBLIC_GA_ID in Vercel. Consent checked with `ga-consent.mjs` against a build with a test id. In the property, turn off "Page changes based on browser history events" (the site sends its own page views).
+- **Not set up.** Sentry is in package.json but never started, so it records nothing. No AWS analytics in this repository.
+
 ## Drop-off and saved progress (2026-11-29)
 
 - **Drop-off.** Story view already sent start, chapter start, chapter finish and complete, and the admin dashboard already had a funnel. The open world sent none of them. It now sends the same events (with view "world"), plus pressed Play, the world loaded, and fell back to Story view (with the reason). The dashboard funnel is now one table per view.

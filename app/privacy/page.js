@@ -1,3 +1,5 @@
+import { GaChoice } from "@/components/analytics/GoogleAnalytics";
+import { GA_ID } from "@/lib/analytics/ga";
 import Link from "next/link";
 import { BGPattern } from "@/components/ui/bg-pattern";
 
@@ -116,6 +118,19 @@ export default function PrivacyPage() {
 							can control cookies through your browser settings; disabling
 							them may affect some features.
 						</p>
+						{GA_ID ? (
+							<>
+								<p className="mt-4">
+									We use Google Analytics to count visits and what people do on the
+									site, Play included. It loads only after you press Allow, and it
+									then sets cookies and sends Google your IP address, browser
+									details and the pages you open. It does not load at all if your
+									browser sends Do Not Track or Global Privacy Control. Play&apos;s own
+									records, your choices and your email are not sent to it.
+								</p>
+								<GaChoice />
+							</>
+						) : null}
 					</section>
 
 					<section>
@@ -229,7 +244,7 @@ export default function PrivacyPage() {
 							<li>
 								<span className="text-white/80">A random id.</span> Your browser
 								makes it and keeps it in its local storage. It is not linked to
-								your name. Play sets no cookies.
+								your name. Play itself sets no cookies.{GA_ID ? " Google Analytics does, only if you allow it (section 4)." : ""}
 							</li>
 							<li>
 								<span className="text-white/80">A display name.</span> Each id
@@ -283,7 +298,9 @@ export default function PrivacyPage() {
 							<li>
 								Play counts what happens in the game, without cookies: a level
 								started, a chapter started and finished, a choice, the proof
-								switch, a share, an email given, a tap on a button to the app.
+								switch, a share, an email given, a tap on a button, the Play page
+								opened, and whether the open world opened, loaded (with the wait
+								and the picture quality) or could not run on your device.
 								Each event carries your random id, the page, the time, where you
 								came from and the creator code.
 							</li>
@@ -298,8 +315,9 @@ export default function PrivacyPage() {
 								answers, votes, a shared card, and an email if you give one.
 							</li>
 							<li>
-								The website also counts page views with Vercel Web Analytics,
-								which does not use cookies.
+								The website also counts page views with Vercel Web Analytics, and
+								measures how fast pages load with Vercel Speed Insights. Neither
+								uses cookies.
 							</li>
 						</ul>
 

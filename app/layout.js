@@ -90,6 +90,9 @@ export const metadata = {
 
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
+import { GA_ID } from "@/lib/analytics/ga";
 
 export default function RootLayout({ children }) {
   return (
@@ -104,6 +107,8 @@ export default function RootLayout({ children }) {
           strategy="lazyOnload"
         />
         <Analytics />
+        <SpeedInsights />
+        {GA_ID ? <GoogleAnalytics id={GA_ID} /> : null}
       </body>
     </html>
   );

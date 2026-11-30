@@ -1,3 +1,4 @@
+import { GA_ID } from "@/lib/analytics/ga";
 import Link from "next/link";
 import "@/components/play/sites/community.css";
 
@@ -24,6 +25,11 @@ export default function PlayPrivacyPage() {
 			<section className="play-page-section">
 				<ul className="play-email-gets">
 					<li>A random id made by your browser and kept in its local storage. No account and no cookie.</li>
+					{GA_ID ? (
+						<li>
+							Google Analytics, only if you press Allow. It sets cookies. <Link href="/privacy">Change your choice</Link>.
+						</li>
+					) : null}
 					<li>A display name for that id, from a fixed list of made-up names. Leaderboards show only that name.</li>
 					<li>Your progress: chapters finished, first picks, your year vote, daily answers and your weekly vote.</li>
 					<li>

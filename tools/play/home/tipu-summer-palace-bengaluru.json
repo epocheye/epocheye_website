@@ -1,0 +1,5 @@
+[
+	{ "name": "hero-wide", "pano": "public/play/packs/tipu-summer-palace-bengaluru/v2/pano/upper-hall", "w": 1920, "h": 1080, "fov": 92, "yaw": 86, "pitch": 9 },
+	{ "name": "hero-tall", "pano": "public/play/packs/tipu-summer-palace-bengaluru/v2/pano/upper-hall", "w": 1080, "h": 1800, "fov": 58, "yaw": 100, "pitch": 4 },
+	{ "name": "room", "pano": "public/play/packs/tipu-summer-palace-bengaluru/v2/pano/corner-room", "w": 1200, "h": 900, "fov": 88, "yaw": 200, "pitch": 6 }
+]

@@ -4,7 +4,8 @@
 // play the next site a week early by email. The offer is hidden once the player has given an
 // email; a site the server says this player may open early gets a Play early button. One status
 // call serves every card on the page. With email switched off (lib/play/features.js) there is no
-// offer and no status call; with the weekly vote off there is no Vote button.
+// offer and no status call; with the weekly vote off there is no Vote button. offer={false} hides
+// the email offer on a card whose page already makes it once.
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -20,7 +21,7 @@ function statusOnce() {
 	return statusCall;
 }
 
-export default function LockedActions({ slug, name, vote = true, email: emailOn = true }) {
+export default function LockedActions({ slug, name, vote = true, email: emailOn = true, offer = true }) {
 	const [email, setEmail] = useState(null); // null until known
 	const [early, setEarly] = useState(false);
 	const [open, setOpen] = useState(false);
@@ -55,7 +56,7 @@ export default function LockedActions({ slug, name, vote = true, email: emailOn 
 					Vote
 				</Pill>
 			) : null}
-			{emailOn && email === "none" ? (
+			{offer && emailOn && email === "none" ? (
 				<button type="button" className="play-site-early" onClick={() => setOpen(true)}>
 					Play the next site a week early
 				</button>

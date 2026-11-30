@@ -1,10 +1,12 @@
 "use client";
 
 import { track } from "@vercel/analytics";
+import { gaEvent } from "@/lib/analytics/ga";
 
 // Cookieless Vercel Analytics events for /journeys. Every event carries the audience variant
 // (?for=family | ?for=history | default) so reserve clicks can be read per variant.
 export function trackJourneys(event, props = {}) {
+	gaEvent(event, { page: "journeys", ...props });
 	try {
 		if (!window.va) {
 			window.va = function va(...params) {
