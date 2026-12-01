@@ -1,5 +1,10 @@
 # Epocheye Play: status
 
+## The Play web pages redesigned (2026-12-01)
+
+- Home, daily, vote, leaderboards and What Play keeps share one frame (`components/play/site/`). The game is unchanged.
+- Checked on a local build at five sizes, with every control and with reduced motion. Not checked on a real phone.
+
 ## The /play page and analytics (2026-11-30)
 
 - **/play** has a new design (see DECISIONS.md). Checked at five sizes with `docs/play/lighthouse/scripts/play-home.mjs`.

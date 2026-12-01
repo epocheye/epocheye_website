@@ -1,7 +1,7 @@
-import Link from "next/link";
 import DailyGame from "@/components/play/daily/DailyGame";
 import { publicDaily } from "@/lib/server/play/daily";
 import { playFeatures } from "@/lib/play/features";
+import SiteShell from "@/components/play/site/SiteShell";
 import PlayOff from "@/components/play/sites/PlayOff";
 import { playMeta } from "@/lib/play/meta";
 import "@/components/play/sites/community.css";
@@ -24,14 +24,10 @@ export default function PlayDailyPage() {
 	if (!features.daily) return <PlayOff title="The daily puzzle is not available right now" />;
 	const initial = publicDaily();
 	return (
-		<main className="play-page play-daily">
-			<div className="play-home-bar">
-				<Link href="/play" className="play-brand">
-					Epocheye Play
-				</Link>
-				<span className="play-label">Daily</span>
-			</div>
-			<DailyGame key={initial ? `${initial.day}|${initial.puzzle.id}` : "none"} initial={initial} />
-		</main>
+		<SiteShell>
+			<main className="play-page play-daily">
+				<DailyGame key={initial ? `${initial.day}|${initial.puzzle.id}` : "none"} initial={initial} />
+			</main>
+		</SiteShell>
 	);
 }

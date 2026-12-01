@@ -1,0 +1,130 @@
+/* The Play web pages (home, daily, vote, leaderboards). Never the game. Everything is under .ps.
+   Colours are the game's own: the sky and the gold of its signs, the pale green of the painted
+   front, the red of the painted ceiling. */
+
+.ps {
+	--ps-sky: #a9ccf5;
+	--ps-gold: #ffcb2e;
+	--ps-teal: #062f2e;
+	--ps-blood: #4a0f12;
+	--ps-ink: #160a08;
+	--ps-pad: clamp(20px, 4.2vw, 72px);
+	--play-bg: var(--ps-teal);
+	--play-rule: rgba(255, 255, 255, 0.2);
+	--play-rule-strong: rgba(255, 255, 255, 0.5);
+	--play-dim: rgba(255, 255, 255, 0.78);
+	--play-faint: rgba(255, 255, 255, 0.74);
+	--play-display: var(--font-ps-display), Impact, sans-serif;
+	--play-ui: var(--font-ps-body), system-ui, sans-serif;
+	--play-serif: var(--font-ps-body), system-ui, sans-serif;
+	position: relative;
+	min-height: 100dvh;
+	background: var(--ps-teal);
+	color: #fff;
+	font-family: var(--play-ui);
+	font-size: 17px;
+	line-height: 1.55;
+	overflow-x: clip;
+}
+.ps h1, .ps h2, .ps h3 { font-family: var(--play-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0; }
+
+/* The site hides sideways overflow on html and body, which stops sticky sections from sticking. */
+html:has(.ps) { overflow-x: visible; }
+body:has(.ps) { overflow-x: clip; }
+
+/* ---- buttons */
+
+.ps-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 60px;
+	padding: 0 36px;
+	border: 2px solid var(--ps-gold);
+	border-radius: 8px;
+	background: var(--ps-gold);
+	color: var(--ps-ink);
+	font-family: var(--play-display);
+	font-size: 21px;
+	line-height: 1;
+	text-transform: uppercase;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: transform 0.25s var(--play-ease), background-color 0.25s var(--play-ease), color 0.25s var(--play-ease);
+}
+.ps-btn:hover { transform: translateY(-3px); background: #fff; border-color: #fff; }
+.ps-btn:active { transform: translateY(0); }
+.ps-btn.is-line { border-color: #fff; background: rgba(22, 10, 8, 0.35); color: #fff; }
+.ps-btn.is-line:hover { background: #fff; color: var(--ps-ink); }
+.ps-btn.is-ink { border-color: var(--ps-ink); background: var(--ps-ink); color: #fff; }
+.ps-btn.is-ink:hover { background: #fff; border-color: #fff; color: var(--ps-ink); }
+.ps-btn.is-small { min-height: 46px; padding: 0 26px; font-size: 18px; }
+.ps .play-pill { min-height: 48px; padding: 0 26px; border: 2px solid rgba(255, 255, 255, 0.7); border-radius: 8px; background: none; color: #fff; font-family: var(--play-display); font-size: 17px; text-transform: uppercase; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.ps .play-pill:hover:not(:disabled) { border-color: #fff; background: #fff; color: var(--ps-ink); }
+.ps .play-pill.is-strong { border-color: var(--ps-gold); background: var(--ps-gold); color: var(--ps-ink); }
+.ps .play-pill.is-strong:hover:not(:disabled) { border-color: #fff; background: #fff; }
+.ps .play-pill.is-small { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.ps .play-pill.is-small:not(.is-strong)[aria-pressed="true"] { border-color: var(--ps-gold); color: var(--ps-gold); }
+.ps :where(button, a, [tabindex]):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ---- the bar */
+
+.ps-nav {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 40;
+	display: flex;
+	align-items: center;
+	gap: 14px clamp(16px, 2.4vw, 36px);
+	padding: max(12px, env(safe-area-inset-top)) var(--ps-pad) 12px;
+	color: var(--ps-ink);
+	transition: background-color 0.3s var(--play-ease), color 0.3s var(--play-ease);
+}
+.ps-nav.is-solid, .ps:not(:has(.ps-hero)) .ps-nav { background: var(--ps-ink); color: #fff; }
+.ps-brand { margin-right: auto; display: inline-flex; align-items: center; min-height: 46px; color: inherit; font-family: var(--play-display); font-size: 25px; line-height: 1; text-transform: uppercase; text-decoration: none; }
+.ps-links { display: flex; gap: clamp(16px, 2.2vw, 34px); }
+.ps-links a { display: inline-flex; align-items: center; min-height: 46px; color: inherit; font-size: 16px; font-weight: 600; text-decoration: none; }
+.ps-links a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.ps-burger { display: none; min-height: 46px; padding: 0 4px; border: 0; background: none; color: inherit; font-size: 16px; font-weight: 700; }
+
+@media (max-width: 800px) {
+	.ps-brand { font-size: 21px; }
+	.ps-burger { display: inline-flex; align-items: center; }
+	.ps-links { position: fixed; inset: 0; z-index: -1; display: none; flex-direction: column; justify-content: center; gap: 4px; padding: 90px var(--ps-pad) 40px; background: var(--ps-ink); }
+	.ps-nav.is-open .ps-links { display: flex; }
+	.ps-nav.is-open { bottom: 0; align-items: flex-start; }
+	.ps-links a { min-height: 72px; font-family: var(--play-display); font-size: 46px; font-weight: 400; line-height: 1; text-transform: uppercase; }
+}
+
+/* ---- vote, daily, leaderboards */
+
+.ps .play-page { width: min(860px, 100%); padding: 96px var(--ps-pad) 96px; }
+.ps .play-page-head { padding: clamp(28px, 6vh, 64px) 0 32px; }
+.ps .play-page-head h1 { margin: 0; font-size: clamp(52px, 10vw, 116px); line-height: 1; color: var(--ps-gold); text-wrap: balance; }
+.ps .play-page-lead { max-width: 46ch; margin-top: 18px; font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: rgba(255, 255, 255, 0.9); }
+.ps .play-page-section h2, .ps .play-board h2, .ps .play-board h3 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; }
+.ps .play-label { color: var(--ps-gold); font-family: var(--play-ui); font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.ps .play-page-head .play-label { display: block; margin-bottom: 12px; }
+.ps .play-msg, .ps .play-page-section { font-size: 17px; }
+.ps .play-note, .ps .play-fine, .ps .play-site-early, .ps .play-vote-meta { font-size: 15px; }
+.ps .play-site-early { color: #fff; }
+.ps .play-vote-option { min-height: 92px; padding: 18px 22px; border: 2px solid rgba(255, 255, 255, 0.22); border-radius: 8px; background: rgba(255, 255, 255, 0.05); }
+.ps .play-vote-option:has(input:checked) { border-color: var(--ps-gold); background: var(--ps-gold); color: var(--ps-ink); }
+.ps .play-vote-option:has(input:checked) :is(.play-vote-meta, .play-label) { color: var(--ps-ink); }
+.ps .play-vote-option input, .ps .play-consent input { accent-color: var(--ps-ink); }
+.ps .play-vote-name { font-family: var(--play-display); font-size: clamp(24px, 4vw, 38px); line-height: 1.1; text-transform: uppercase; }
+.ps .play-vote-share-bar span { background: var(--ps-gold); }
+.ps .play-board-row { font-size: 17px; }
+.ps .play-daily-q-prompt { font-size: clamp(26px, 5vw, 40px); font-weight: 400; text-transform: uppercase; }
+.ps .play-daily-clue, .ps .play-daily-option { border-width: 2px; border-radius: 8px; }
+.ps .play-daily-option.is-picked { border-color: var(--ps-gold); background: rgba(255, 203, 46, 0.14); }
+.ps .play-daily-clue-text.is-quote { font-size: 20px; font-style: italic; }
+.ps .play-daily-source, .ps .play-daily-clue-witness { font-size: 14px; }
+
+/* ---- footer */
+
+.ps-foot { padding: clamp(56px, 8vw, 110px) var(--ps-pad) max(32px, env(safe-area-inset-bottom)); background: var(--ps-ink); }
+.ps-foot-big { margin: 0; color: var(--ps-gold); font-family: var(--play-display); font-size: 15.6vw; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.ps-foot-links { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 28px; }
+.ps-foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(255, 255, 255, 0.86); font-size: 16px; text-decoration: none; }
+.ps-foot-links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }

@@ -13,9 +13,13 @@ export function HomeView() {
 	return null;
 }
 
-export default function HomeLink({ cta, site = null, children, ...rest }) {
+export default function HomeLink({ cta, site = null, onNavigate = null, children, ...rest }) {
+	const onClick = () => {
+		track("cta_click", { site, props: { cta, view: "home" } });
+		onNavigate?.();
+	};
 	return (
-		<Link {...rest} onClick={() => track("cta_click", { site, props: { cta, view: "home" } })}>
+		<Link {...rest} onClick={onClick}>
 			{children}
 		</Link>
 	);

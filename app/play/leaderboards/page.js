@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { liveSites } from "@/lib/play/sites";
 import Leaderboard from "@/components/play/sites/Leaderboard";
+import SiteShell from "@/components/play/site/SiteShell";
 import PlayOff from "@/components/play/sites/PlayOff";
 import { playMeta } from "@/lib/play/meta";
 import { playFeatures } from "@/lib/play/features";
@@ -22,39 +23,35 @@ export default function PlayLeaderboardsPage() {
 	if (!features.leaderboards) return <PlayOff title="The leaderboards are not available right now" />;
 	const sites = liveSites();
 	return (
-		<main className="play-page">
-			<div className="play-home-bar">
-				<Link href="/play" className="play-brand">
-					Epocheye Play
-				</Link>
-				<span className="play-label">Leaderboards</span>
-			</div>
-			<header className="play-page-head">
-				<h1>Leaderboards</h1>
-				<p className="play-page-lead">Ranked by first picks right, then by time.</p>
-			</header>
-			{sites.map((s) => (
-				<div key={s.slug} className="play-page-section">
-					<Leaderboard kind="site" site={s.slug} title={s.name} empty="This board is not open yet." />
-				</div>
-			))}
-			{features.daily ? (
-				<>
-					<div className="play-page-section">
-						<Leaderboard kind="streak" title="Daily streaks" empty="This board is not open yet." />
-						<p className="play-fine">Days in a row with the daily puzzle solved, counting today or yesterday.</p>
+		<SiteShell>
+			<main className="play-page">
+				<header className="play-page-head">
+					<h1>Leaderboards</h1>
+					<p className="play-page-lead">Ranked by first picks right, then by time.</p>
+				</header>
+				{sites.map((s) => (
+					<div key={s.slug} className="play-page-section">
+						<Leaderboard kind="site" site={s.slug} title={s.name} empty="This board is not open yet." />
 					</div>
-					<div className="play-page-section">
-						<span className="play-label">Today</span>
-						<p className="play-msg">The daily board is with the daily puzzle.</p>
-						<div>
-							<Link href="/play/daily" className="play-pill">
-								Daily puzzle
-							</Link>
+				))}
+				{features.daily ? (
+					<>
+						<div className="play-page-section">
+							<Leaderboard kind="streak" title="Daily streaks" empty="This board is not open yet." />
+							<p className="play-fine">Days in a row with the daily puzzle solved, counting today or yesterday.</p>
 						</div>
-					</div>
-				</>
-			) : null}
-		</main>
+						<div className="play-page-section">
+							<span className="play-label">Today</span>
+							<p className="play-msg">The daily board is with the daily puzzle.</p>
+							<div>
+								<Link href="/play/daily" className="play-pill">
+									Daily puzzle
+								</Link>
+							</div>
+						</div>
+					</>
+				) : null}
+			</main>
+		</SiteShell>
 	);
 }

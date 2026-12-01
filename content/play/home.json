@@ -3,16 +3,55 @@
 	"sites": {
 		"tipu-summer-palace-bengaluru": {
 			"pictures": "/play/home/tipu-summer-palace-bengaluru/v1",
-			"headline": "Put the palace back.",
 			"line": "In 1800 a visitor found the public rooms of Tipu Sultan's Summer Palace painted and gilded. Almost all of that is gone. Find out what you can prove, and restore it.",
-			"line_facts": ["F13", "F17"],
+			"line_facts": [
+				"F13",
+				"F17"
+			],
 			"today": "Today",
 			"then": "1791",
 			"then_note": "The painted walls are our reconstruction, after the fragments that survive.",
-			"then_facts": ["M3"],
+			"then_facts": [
+				"M3"
+			],
 			"alt": "The upper hall of the palace. Drag the line: bare walls and planks today, painted walls and ceiling in our reconstruction of 1791.",
-			"walk": { "title": "Walk it", "text": "The open world. Cross the court in 1791, talk to the people there, read the records and ride the bullock cart. Best on a computer, and it runs on most phones.", "alt": "The open world: the player walks toward the palace across the open court of 1791." },
-			"look": { "title": "Look around it", "text": "Story view. The same story told room by room. Stand still, look in every direction and find the evidence. Lighter, for any phone.", "alt": "Story view: the corner room with its painted walls restored." }
+			"walk": {
+				"title": "Walk it",
+				"text": "The open world. Cross the court in 1791, talk to the people there, read the records and ride the bullock cart. Best on a computer, and it runs on most phones.",
+				"alt": "The open world: the player walks toward the palace across the open court of 1791."
+			},
+			"look": {
+				"title": "Look around it",
+				"text": "Story view. The same story told room by room. Stand still, look in every direction and find the evidence. Lighter, for any phone.",
+				"alt": "Story view: the corner room with its painted walls restored."
+			},
+			"art": "/play/home/tipu-summer-palace-bengaluru/v2",
+			"art_note": "Pictures from the game. The palace of 1791 is our reconstruction.",
+			"band": "Walk the fort ◆ Read the records ◆ Ride the cart ◆ Restore the palace",
+			"return": {
+				"title": "Bring it back",
+				"big": "From today to 1791",
+				"text": "Your Epocheye takes you back. Then you restore the palace, using only what you can prove."
+			},
+			"missions": {
+				"title": "Six missions. One palace.",
+				"note": "Inside the game, every mission says what is from the record and what is our reconstruction."
+			},
+			"compare": "Drag the line",
+			"proof": {
+				"title": "Restore only what you can prove",
+				"text": "Turn the cards. You work from real things: a picture painted in 1792, and what is still on the walls.",
+				"text_facts": [
+					"F08",
+					"F18"
+				],
+				"cards": [
+					"e-hunter-north",
+					"e-paint-ceiling",
+					"e-paint-wall",
+					"e-front-today"
+				]
+			}
 		}
 	}
 }

@@ -1,7 +1,7 @@
 "use client";
 
-// The top of /play: one view of the place twice, today and then, from the same camera, with a line
-// the player drags between them. That is the game in one gesture. Drag anywhere on the picture, or
+// On /play: one view of the place twice, today and then, from the same camera, with a line the
+// player drags between them. Drag anywhere on the picture, or
 // use the arrow keys on the slider. The line sweeps into place once on arrival (not with reduced
 // motion). Pictures: tools/play/home/render_views.mjs.
 
@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 const START = 56;
 
 function Picture({ base, state }) {
-	const common = { alt: "", sizes: "100vw", priority: true };
+	const common = { alt: "", sizes: "100vw" };
 	const wide = getImageProps({ ...common, src: `${base}/hero-wide-${state}.webp`, width: 1920, height: 1080 }).props;
 	const { srcSet, ...tall } = getImageProps({ ...common, src: `${base}/hero-tall-${state}.webp`, width: 1080, height: 1800 }).props;
 	return (

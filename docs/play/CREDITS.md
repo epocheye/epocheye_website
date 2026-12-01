@@ -28,6 +28,9 @@ Every model, animation, sound, font, texture and package added for the open worl
 | Kokoro-82M, blends of `hm_omega`, `hm_psi` and `bf_emma` (Missions 2 to 5) | Grain trader, sepoy, palanquin bearer, clerk. 27 clips in `tools/play/assets/world_voice/` | hexgrad, see `tools/play/voice/LICENSES.md` | Apache-2.0, as files in the model repository. `bf_emma` per the note in `LICENSES.md`; its licence was not re-read today | Not re-read on 2026-11-23 |
 | Saira Condensed | Open world display font for titles, splashes and buttons | The Saira Project Authors, [Google Fonts](https://github.com/Omnibus-Type/Saira) | SIL OFL 1.1 | 2026-11-25 |
 | Saira | Open world text font for the HUD, cards and captions | The Saira Project Authors, [Google Fonts](https://github.com/Omnibus-Type/Saira) | SIL OFL 1.1 | 2026-11-25 |
+| Anton | Titles on the Play web pages | The Anton Project Authors, [Google Fonts](https://github.com/googlefonts/AntonFont) | SIL OFL 1.1 | 2026-12-01 |
+| Inter | Text on the Play web pages | The Inter Project Authors, [Google Fonts](https://github.com/rsms/inter) | SIL OFL 1.1 | 2026-12-01 |
+| React Bits: SplitText, ScrollVelocity, ScrollExpand, AccordionGallery, FlipCard, PixelTransition | Motion on the Play web pages (`components/reactbits/`) | David Haz, [React Bits](https://reactbits.dev) | MIT + Commons Clause (may not be sold or passed on as components) | 2026-12-01 |
 | @react-three/rapier 2.2.0 | Physics bindings | Poimandres, [repo](https://github.com/pmndrs/react-three-rapier) | MIT (repo licence; the npm package has no licence field) | 2026-11-22 |
 | @dimforge/rapier3d-compat | Physics engine | Dimforge, [repo](https://github.com/dimforge/rapier.js) | Apache-2.0 | 2026-11-22 |
 | Tank water and stone rim | The three tanks in 1791 | Generated in code by `lib/play/world/water.js`, with no image or model file. Outlines come from Epocheye's own fort reconstruction | Own work | 2026-11-23 |
