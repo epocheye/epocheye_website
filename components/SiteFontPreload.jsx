@@ -18,13 +18,17 @@ const FILES = [
 	"instrument-serif-400-latin",
 ];
 
+// The home page opens on its loading counter: a system serif and Geist Mono. The rest are asked for by
+// the page itself while the counter runs, so they do not hold up the first picture.
+const HOME = ["geist-mono-100-900-latin"];
+
 // Play pages with the new frame, and the open world. Story view still uses the site's fonts.
 const OWN = /^\/play(\/(daily|vote|leaderboards|privacy|[^/]+\/world))?\/?$/;
 
 export default function SiteFontPreload() {
 	const path = usePathname() || "";
 	if (!OWN.test(path)) {
-		for (const f of FILES) preload(`/fonts/v1/${f}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+		for (const f of path === "/" ? HOME : FILES) preload(`/fonts/v1/${f}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 	}
 	return null;
 }
