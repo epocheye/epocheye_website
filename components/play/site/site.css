@@ -2,6 +2,11 @@
    Colours are the game's own: the sky and the gold of its signs, the pale green of the painted
    front, the red of the painted ceiling. */
 
+@font-face { font-family: "Play Anton"; font-weight: 400; font-display: swap; src: url(/play/fonts/v1/anton.woff2) format("woff2"); }
+@font-face { font-family: "Play Inter"; font-weight: 400 700; font-display: swap; src: url(/play/fonts/v1/inter.woff2) format("woff2"); }
+@font-face { font-family: "Play Anton Fallback"; src: local(Arial); ascent-override: 129.7%; descent-override: 36.29%; line-gap-override: 0%; size-adjust: 90.69%; }
+@font-face { font-family: "Play Inter Fallback"; src: local(Arial); ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; size-adjust: 107.12%; }
+
 .ps {
 	--ps-sky: #a9ccf5;
 	--ps-gold: #ffcb2e;
@@ -14,9 +19,9 @@
 	--play-rule-strong: rgba(255, 255, 255, 0.5);
 	--play-dim: rgba(255, 255, 255, 0.78);
 	--play-faint: rgba(255, 255, 255, 0.74);
-	--play-display: var(--font-ps-display), Impact, sans-serif;
-	--play-ui: var(--font-ps-body), system-ui, sans-serif;
-	--play-serif: var(--font-ps-body), system-ui, sans-serif;
+	--play-display: "Play Anton", "Play Anton Fallback", Impact, sans-serif;
+	--play-ui: "Play Inter", "Play Inter Fallback", system-ui, sans-serif;
+	--play-serif: "Play Inter", "Play Inter Fallback", system-ui, sans-serif;
 	position: relative;
 	min-height: 100dvh;
 	background: var(--ps-teal);
@@ -98,7 +103,7 @@ body:has(.ps) { overflow-x: clip; }
 
 /* ---- vote, daily, leaderboards */
 
-.ps .play-page { width: min(860px, 100%); padding: 96px var(--ps-pad) 96px; }
+.ps .play-page { min-height: 100svh; width: min(860px, 100%); padding: 96px var(--ps-pad) 96px; }
 .ps .play-page-head { padding: clamp(28px, 6vh, 64px) 0 32px; }
 .ps .play-page-head h1 { margin: 0; font-size: clamp(52px, 10vw, 116px); line-height: 1; color: var(--ps-gold); text-wrap: balance; }
 .ps .play-page-lead { max-width: 46ch; margin-top: 18px; font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: rgba(255, 255, 255, 0.9); }

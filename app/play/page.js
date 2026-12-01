@@ -5,15 +5,11 @@ import missions from "@/content/play/tipu-summer-palace-bengaluru/missions.json"
 import story from "@/content/play/tipu-summer-palace-bengaluru/story.json";
 import { LOCKED_LABELS, liveSites, lockedSites } from "@/lib/play/sites";
 import { playFeatures } from "@/lib/play/features";
-import Band from "@/components/play/home/Band";
 import Compare from "@/components/play/home/Compare";
 import Heading from "@/components/play/home/Heading";
 import Hero from "@/components/play/home/Hero";
 import HomeLink, { HomeView } from "@/components/play/home/HomeLink";
-import Missions from "@/components/play/home/Missions";
-import Proof from "@/components/play/home/Proof";
-import Return from "@/components/play/home/Return";
-import WayPicture from "@/components/play/home/WayPicture";
+import { Band, Missions, Proof, Return, WayPicture } from "@/components/play/home/late";
 import LockedActions from "@/components/play/sites/LockedActions";
 import PlayOff from "@/components/play/sites/PlayOff";
 import SiteShell from "@/components/play/site/SiteShell";

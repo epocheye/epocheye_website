@@ -29,8 +29,29 @@
 	text-transform: uppercase;
 	white-space: nowrap;
 }
-.ps-hero-title .split-parent { padding: 0 0.04em; }
-.ps h2 .split-parent { overflow: visible !important; }
+.ps-hero-row { display: block; overflow: hidden; padding: 0 0.04em; white-space: pre; }
+.ps-hero-row > span { display: inline-block; animation: ps-rise 1s cubic-bezier(0.215, 0.61, 0.355, 1) both; }
+@keyframes ps-rise { from { transform: translateY(105%); } }
+/* Scrolling: the title sinks behind the roof and the world comes a little closer. */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: scroll()) {
+		.ps-hero-title { animation: ps-sink linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+		.ps-hero-world { animation: ps-push linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+	}
+}
+@keyframes ps-sink { to { transform: translateY(60%); } }
+@keyframes ps-push { to { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .ps-hero-row > span { animation: none; } }
+.ps h2 .split-parent { display: inline-block; overflow: visible !important; }
+
+/* ---- parts that arrive later keep their place */
+
+.ps-late { min-height: var(--late, 0); }
+.ps-late.is-band { --late: calc(36px + clamp(28px, 3.6vw, 54px) * 1.15); background: var(--ps-gold); }
+.ps-late.is-return { --late: 250svh; background: var(--ps-ink); }
+.ps-late.is-missions { --late: calc(586px + 5.6em); }
+.ps-late.is-proof { --late: 440px; }
+.ps-late.is-way { aspect-ratio: 4 / 3; border-radius: 10px; background: rgba(22, 10, 8, 0.12); }
 .ps-hero-world { position: absolute; inset: 0; z-index: 2; transform-origin: 50% 70%; pointer-events: none; }
 .ps-hero-world img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .ps-hero-shade { position: absolute; inset: 70% 0 0; z-index: 3; background: linear-gradient(to bottom, transparent, rgba(22, 10, 8, 0.62) 40%, rgba(22, 10, 8, 0.88)); pointer-events: none; }
@@ -160,9 +181,9 @@
 
 @media (max-aspect-ratio: 1/1) {
 	.ps-hero-title { top: clamp(80px, 11svh, 150px); flex-direction: column; align-items: center; gap: 0; font-size: min(33vw, 22svh); line-height: 1.02; }
-	.ps-hero-title .split-parent { white-space: normal; text-align: center; }
 	.ps-hero-body { grid-template-columns: minmax(0, 1fr); }
 	.ps-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.ps-late.is-proof { --late: 894px; }
 	.ph-hero { height: 92svh; }
 	.ph-line { background: linear-gradient(to bottom, transparent 8%, var(--ps-gold) 12%, var(--ps-gold) 66%, transparent 76%); }
 }
@@ -175,6 +196,8 @@
 	.ps-proof li { flex: 0 0 78%; scroll-snap-align: center; }
 	.ps-ways { grid-template-columns: minmax(0, 1fr); gap: 56px; }
 	.ps-mission { grid-template-columns: minmax(0, 1fr); min-height: 11em; }
+	.ps-late.is-missions { --late: calc(726px + 11em); }
+	.ps-late.is-proof { --late: 466px; }
 	.ps .ag-panel__label { bottom: 12px; left: 14px; }
 	.ps .accordion-gallery { height: 700px !important; }
 	.ps .accordion-gallery .ag-panel { min-height: 0; }

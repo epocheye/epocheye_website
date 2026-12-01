@@ -82,6 +82,16 @@ const nextConfig = {
           },
         ],
       },
+      // Fonts with a version in their path never change (app/fonts.css, components/play).
+      {
+        source: '/:dir(fonts|play/fonts)/:version(v\\d+)/:file*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
       // Play site packs: only the big pictures (panorama faces, masks, tier masks) under a
       // versioned path are cached for good. Everything else under /play/packs (site.json, audio,
       // pieces, evidence and option images, and any path without a version) is republished in

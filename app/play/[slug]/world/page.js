@@ -1,15 +1,15 @@
-import { Saira, Saira_Condensed } from "next/font/google";
+import { preload } from "react-dom";
 import { notFound } from "next/navigation";
 import { getPlayableSite } from "@/lib/play/sites";
 import { playFeatures } from "@/lib/play/features";
 import { playMeta } from "@/lib/play/meta";
 import PlayOff from "@/components/play/sites/PlayOff";
+import "@/components/play/world/fonts.css";
 import WorldLoader from "@/components/play/world/WorldLoader";
 
-// Game faces: a heavy condensed face for titles and a squared sans for everything else.
-// Both SIL Open Font License, see docs/play/CREDITS.md.
-const display = Saira_Condensed({ weight: ["700", "800"], subsets: ["latin"], variable: "--font-world-display", display: "swap" });
-const body = Saira({ weight: ["500", "600", "700"], subsets: ["latin"], variable: "--font-world-body", display: "swap" });
+// Game faces: a heavy condensed face for titles and a squared sans for everything else
+// (components/play/world/fonts.css). Asked for first here, and on no other page.
+const FONTS = ["saira-condensed-700-latin", "saira-condensed-800-latin", "saira-500-latin"];
 
 export const dynamic = "force-dynamic";
 
@@ -29,8 +29,9 @@ export default async function PlayWorldPage({ params }) {
 	const { slug } = await params;
 	const site = getPlayableSite(slug);
 	if (!site?.world_version) notFound();
+	for (const f of FONTS) preload(`/play/fonts/v1/${f}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 	return (
-		<div className={`${display.variable} ${body.variable}`}>
+		<div className="w-fonts">
 			<WorldLoader slug={site.slug} packVersion={site.version} worldVersion={site.world_version} />
 		</div>
 	);
