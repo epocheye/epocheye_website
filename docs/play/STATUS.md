@@ -9,7 +9,7 @@
 
 - **/play** has a new design (see DECISIONS.md). Checked at five sizes with `docs/play/lighthouse/scripts/play-home.mjs`.
 - **Analytics on.** Play events (Neon, /play/admin), Vercel Web Analytics, and Vercel Speed Insights (new).
-- **Google Analytics** is wired and waits for NEXT_PUBLIC_GA_ID in Vercel. Consent checked with `ga-consent.mjs` against a build with a test id. In the property, turn off "Page changes based on browser history events" (the site sends its own page views).
+- **Google Analytics** is on with G-70MS8FTB41: asked first only in the EU, EEA, UK and Switzerland (DECISIONS 2026-12-02). Consent checked with `ga-consent.mjs` against a build with a test id. In the property, turn off "Page changes based on browser history events" (the site sends its own page views).
 - **Not set up.** Sentry is in package.json but never started, so it records nothing. No AWS analytics in this repository.
 
 ## Drop-off and saved progress (2026-11-29)

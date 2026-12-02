@@ -122,11 +122,14 @@ export default function PrivacyPage() {
 							<>
 								<p className="mt-4">
 									We use Google Analytics to count visits and what people do on the
-									site, Play included. It loads only after you press Allow, and it
-									then sets cookies and sends Google your IP address, browser
-									details and the pages you open. It does not load at all if your
-									browser sends Do Not Track or Global Privacy Control. Play&apos;s own
-									records, your choices and your email are not sent to it.
+									site, Play included. If you are in the European Union, the rest
+									of the European Economic Area, the UK or Switzerland, it loads only
+									after you press Allow. Elsewhere it is on from your first visit, and
+									you can turn it off here at any time. It sets cookies and sends
+									Google your IP address, browser details and the pages you open. It
+									does not load at all if your browser sends Do Not Track or Global
+									Privacy Control. Play&apos;s own records, your choices and your
+									email are not sent to it.
 								</p>
 								<GaChoice />
 							</>
@@ -244,7 +247,7 @@ export default function PrivacyPage() {
 							<li>
 								<span className="text-white/80">A random id.</span> Your browser
 								makes it and keeps it in its local storage. It is not linked to
-								your name. Play itself sets no cookies.{GA_ID ? " Google Analytics does, only if you allow it (section 4)." : ""}
+								your name. Play itself sets no cookies.{GA_ID ? " Google Analytics does, unless you turn it off (section 4)." : ""}
 							</li>
 							<li>
 								<span className="text-white/80">A display name.</span> Each id

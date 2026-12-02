@@ -1,13 +1,14 @@
 "use client";
 
-// Asks once whether Google Analytics may run, and starts it on Allow (lib/analytics/ga.js). The
-// question never appears inside a game level, where it would cover the controls: a player who
-// opens a level first is simply not counted there.
+// Starts Google Analytics (lib/analytics/ga.js). In the EU, the EEA, the UK and Switzerland it asks
+// once first and starts only on Allow; elsewhere it starts at once. The question never appears
+// inside a game level, where it would cover the controls: a player there who has not been asked is
+// simply not counted there.
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { startTransition, useEffect, useState } from "react";
-import { gaAllowedHere, gaChoice, gaPage, onGaChoice, privacySignal, setGaChoice, startGa, stopGa } from "@/lib/analytics/ga";
+import { gaAllowedHere, gaPage, gaStart, onGaChoice, privacySignal, setGaChoice, startGa, stopGa } from "@/lib/analytics/ga";
 
 const PLAY_PAGES = new Set(["daily", "vote", "leaderboards", "privacy", "unlock", "c"]);
 const inLevel = (path) => {
@@ -22,8 +23,13 @@ export default function GoogleAnalytics({ id }) {
 
 	useEffect(() => {
 		if (privacySignal()) return undefined;
-		startTransition(() => setChoice(gaChoice() || "ask"));
-		return onGaChoice((v) => setChoice(v));
+		let live = true;
+		gaStart().then((c) => live && startTransition(() => setChoice(c)));
+		const off = onGaChoice((v) => setChoice(v));
+		return () => {
+			live = false;
+			off();
+		};
 	}, []);
 
 	useEffect(() => {
@@ -64,8 +70,14 @@ export default function GoogleAnalytics({ id }) {
 export function GaChoice() {
 	const [choice, setChoice] = useState(null);
 	useEffect(() => {
-		startTransition(() => setChoice(privacySignal() ? "signal" : gaChoice() || "ask"));
-		return onGaChoice((v) => setChoice(v));
+		let live = true;
+		if (privacySignal()) startTransition(() => setChoice("signal"));
+		else gaStart().then((c) => live && startTransition(() => setChoice(c)));
+		const off = onGaChoice((v) => setChoice(v));
+		return () => {
+			live = false;
+			off();
+		};
 	}, []);
 	if (!choice) return null;
 	if (choice === "signal") return <p className="mt-4">Your browser sends a do not track signal, so Google Analytics is off for you.</p>;

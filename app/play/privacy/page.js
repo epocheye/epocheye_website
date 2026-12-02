@@ -23,7 +23,7 @@ export default function PlayPrivacyPage() {
 						<li>A random id made by your browser and kept in its local storage. No account and no cookie.</li>
 						{GA_ID ? (
 							<li>
-								Google Analytics, only if you press Allow. It sets cookies. <Link href="/privacy">Change your choice</Link>.
+								Google Analytics, which sets cookies. In the EU, the EEA, the UK and Switzerland only if you press Allow. <Link href="/privacy">Turn it off</Link>.
 							</li>
 						) : null}
 						<li>A display name for that id, from a fixed list of made-up names. Leaderboards show only that name.</li>
