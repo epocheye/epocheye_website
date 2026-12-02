@@ -130,6 +130,14 @@ body:has(.ps) { overflow-x: clip; }
 
 .ps-foot { padding: clamp(56px, 8vw, 110px) var(--ps-pad) max(32px, env(safe-area-inset-bottom)); background: var(--ps-ink); }
 .ps-foot-big { margin: 0; color: var(--ps-gold); font-family: var(--play-display); font-size: 15.6vw; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.ps-share { margin-top: clamp(28px, 4vw, 48px); padding-bottom: 28px; border-bottom: 1px solid var(--play-rule); }
+.ps-share-title { margin: 0 0 14px; color: var(--ps-gold); font-family: var(--play-display); font-size: clamp(26px, 3vw, 40px); line-height: 1.05; text-transform: uppercase; }
+.ps-share-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.ps-share-btn { min-height: 44px; padding: 0 20px; border: 2px solid rgba(255, 255, 255, 0.7); border-radius: 999px; background: transparent; color: #fff; font: 600 16px/1 var(--play-ui); cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.ps-share-btn:hover, .ps-share-btn:focus-visible { border-color: #fff; background: #fff; color: var(--ps-ink); }
+.ps-share-btn.is-sheet { border-color: var(--ps-gold); background: var(--ps-gold); color: var(--ps-ink); }
+.ps-share-note { display: block; margin: 12px 0 0; color: rgba(255, 255, 255, 0.86); font-size: 15px; overflow-wrap: anywhere; }
+.ps-hero-body .ps-share-note { flex-basis: 100%; margin: 0; }
 .ps-foot-links { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 28px; }
 .ps-foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(255, 255, 255, 0.86); font-size: 16px; text-decoration: none; }
 .ps-foot-links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }

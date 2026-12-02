@@ -2,7 +2,7 @@ import Image from "next/image";
 import React from "react";
 import Link from "next/link";
 import logoWhite from "../../public/logo-white.png";
-import { ArrowRight, Download, User } from "lucide-react";
+import { ArrowRight, Download, Gamepad2, User } from "lucide-react";
 import ShinyText from "../ShinyText";
 
 const Navbar = ({ showLogo = true }) => {
@@ -48,6 +48,16 @@ const Navbar = ({ showLogo = true }) => {
 					<Download className="w-4 h-4" aria-hidden="true" />
 					<span className="hidden sm:inline">Download App</span>
 				</a> */}
+
+				{/* Epocheye Play, the history game. A plain link: Play pages have their own frame and fonts. */}
+				{/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a fresh page load, on purpose */}
+				<a
+					href="/play"
+					aria-label="Play the Epocheye history game"
+					className="px-3 py-2 sm:px-4 sm:py-2.5 text-white text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full flex items-center gap-2 transition-all border border-white/20 hover:border-white/30">
+					<Gamepad2 className="w-4 h-4" aria-hidden="true" />
+					<span>Play</span>
+				</a>
 
 				{/* Login Button */}
 				<Link

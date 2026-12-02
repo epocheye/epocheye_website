@@ -9,9 +9,10 @@ import Compare from "@/components/play/home/Compare";
 import Heading from "@/components/play/home/Heading";
 import Hero from "@/components/play/home/Hero";
 import HomeLink, { HomeView } from "@/components/play/home/HomeLink";
-import { Band, Missions, Proof, Return, WayPicture } from "@/components/play/home/late";
+import { Band, Missions, NextCloud, Proof, Return, WayPicture } from "@/components/play/home/late";
 import LockedActions from "@/components/play/sites/LockedActions";
 import PlayOff from "@/components/play/sites/PlayOff";
+import { ShareButton } from "@/components/play/site/Share";
 import SiteShell from "@/components/play/site/SiteShell";
 import { PLAY_LINE, playMeta } from "@/lib/play/meta";
 import { packBase } from "@/lib/play/pack";
@@ -19,6 +20,9 @@ import "@/components/play/sites/community.css";
 import "@/components/play/home/home.css";
 
 export const metadata = playMeta({ title: "Epocheye Play", description: PLAY_LINE, path: "/play" });
+
+// A locked site's laser scan, drawn as moving points over its still (the home page's own file).
+const CLOUDS = { "konark-sun-temple": "/home/konark-points.bin" };
 
 // What a main site's page is built from besides home.json: its missions and its evidence.
 const CONTENT = { [missions.slug]: { missions, story } };
@@ -76,6 +80,7 @@ export default function PlayHome() {
 										Story view
 									</HomeLink>
 								) : null}
+								<ShareButton where="home_hero" />
 							</div>
 							<p className="ps-hero-note">{words.art_note}</p>
 						</Hero>
@@ -147,6 +152,7 @@ export default function PlayHome() {
 				{next ? (
 					<section className="ps-next" aria-labelledby="ps-next">
 						<Image className="ps-next-pic" src={next.still} alt="" fill sizes="100vw" />
+						{CLOUDS[next.slug] ? <NextCloud src={CLOUDS[next.slug]} /> : null}
 						<div className="ps-next-body">
 							<Heading id="ps-next">{`${next.name} is next`}</Heading>
 							<p className="ps-lead">

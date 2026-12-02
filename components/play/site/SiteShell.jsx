@@ -1,8 +1,9 @@
-import Link from "next/link";
 import { preload } from "react-dom";
 import home from "@/content/play/home.json";
 import { liveSites } from "@/lib/play/sites";
 import { playFeatures } from "@/lib/play/features";
+import FootLinks from "@/components/play/site/FootLinks";
+import ShareRow from "@/components/play/site/Share";
 import SiteNav from "@/components/play/site/SiteNav";
 import "@/components/play/site/site.css";
 
@@ -28,16 +29,15 @@ export default function SiteShell({ children, className = "" }) {
 				<p className="ps-foot-big" aria-hidden="true">
 					Epocheye Play
 				</p>
-				<div className="ps-foot-links">
-					<Link href="/play">Play home</Link>
-					{links.map((l) => (
-						<Link key={l.href} href={l.href}>
-							{l.text}
-						</Link>
-					))}
-					<Link href="/play/privacy">What Play keeps</Link>
-					<Link href="/">Epocheye home</Link>
-				</div>
+				<ShareRow />
+				<FootLinks
+					links={[
+						{ href: "/play", text: "Play home" },
+						...links,
+						{ href: "/play/privacy", text: "What Play keeps" },
+						{ href: "/", text: "Epocheye home", outside: true },
+					]}
+				/>
 			</footer>
 		</div>
 	);

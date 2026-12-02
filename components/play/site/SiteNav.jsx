@@ -4,10 +4,13 @@
 // full-screen menu.
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import HomeLink from "@/components/play/home/HomeLink";
+import { toTop } from "@/components/play/site/FootLinks";
 
 export default function SiteNav({ links, play, site = null }) {
+	const path = usePathname();
 	const [open, setOpen] = useState(false);
 	const [solid, setSolid] = useState(false);
 
@@ -30,7 +33,10 @@ export default function SiteNav({ links, play, site = null }) {
 
 	return (
 		<header className={`ps-nav${solid || open ? " is-solid" : ""}${open ? " is-open" : ""}`}>
-			<Link href="/play" className="ps-brand" onClick={() => setOpen(false)}>
+			<Link href="/play" className="ps-brand" onClick={(e) => {
+					setOpen(false);
+					toTop(e, "/play", path);
+				}}>
 				Epocheye Play
 			</Link>
 			{links.length ? (

@@ -149,6 +149,10 @@
 
 .ps-next { position: relative; display: flex; align-items: flex-end; min-height: min(96svh, 900px); overflow: hidden; background: #060403; }
 .ps-next-pic { object-fit: cover; object-position: 50% 30%; filter: brightness(1.35) saturate(1.2); }
+.ps-late.is-cloud { position: absolute; inset: 0; }
+.ps-cloud { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+.ps-cloud.is-on { opacity: 1; }
+.ps-cloud canvas { display: block; width: 100%; height: 100%; }
 .ps-next::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, #060403 8%, transparent); }
 .ps-next-body { position: relative; z-index: 1; padding: 0 var(--ps-pad) clamp(44px, 6vw, 84px); }
 .ps-next h2 { margin-bottom: 14px; color: var(--ps-gold); }

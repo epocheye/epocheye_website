@@ -12,6 +12,7 @@ const LateReturn = dynamic(() => import("@/components/play/home/Return"), { ssr:
 const LateMissions = dynamic(() => import("@/components/play/home/Missions"), { ssr: false });
 const LateProof = dynamic(() => import("@/components/play/home/Proof"), { ssr: false });
 const LateWay = dynamic(() => import("@/components/play/home/WayPicture"), { ssr: false });
+const LateCloud = dynamic(() => import("@/components/play/home/NextCloud"), { ssr: false });
 
 function Late({ name, children }) {
 	const ref = useRef(null);
@@ -80,6 +81,14 @@ export function WayPicture(props) {
 	return (
 		<Late name="way">
 			<LateWay {...props} />
+		</Late>
+	);
+}
+
+export function NextCloud(props) {
+	return (
+		<Late name="cloud">
+			<LateCloud {...props} />
 		</Late>
 	);
 }

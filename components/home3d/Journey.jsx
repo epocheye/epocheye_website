@@ -187,6 +187,12 @@ function Where() {
 					</li>
 				))}
 			</ol>
+			{/* The same history as a game, playable anywhere. */}
+			{/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a fresh page load, on purpose */}
+			<a href="/play" className="group mt-7 inline-flex items-baseline gap-3" data-fade>
+				<span className="link-sweep font-serif text-2xl text-signal md:text-3xl">Or play it at home: Epocheye Play</span>
+				<span className="mono-label text-[10px] text-bone-muted transition-transform duration-300 group-hover:translate-x-1">Free game ↗</span>
+			</a>
 		</>
 	);
 }
