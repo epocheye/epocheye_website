@@ -55,6 +55,8 @@ export async function POST(request) {
     lat: body.lat == null ? null : Number(body.lat),
     lng: body.lng == null ? null : Number(body.lng),
     notes: body.notes ? String(body.notes) : "",
+    access_hours:
+      body.access_hours === "" || body.access_hours == null ? null : Number(body.access_hours),
   };
   try {
     const res = await backendProxy(auth.payload, {

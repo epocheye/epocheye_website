@@ -21,6 +21,7 @@ const EMPTY_PLACE = {
   lat: null,
   lng: null,
   notes: "",
+  access_hours: "",
 };
 
 export default function ExplorerPassAdminPage() {
@@ -128,6 +129,7 @@ export default function ExplorerPassAdminPage() {
       lat: r.lat ?? null,
       lng: r.lng ?? null,
       notes: r.formatted || "",
+      access_hours: "",
     });
   }
 
@@ -152,6 +154,10 @@ export default function ExplorerPassAdminPage() {
         lat: editing.lat,
         lng: editing.lng,
         notes: editing.notes,
+        access_hours:
+          editing.access_hours === "" || editing.access_hours == null
+            ? null
+            : Number(editing.access_hours),
       };
       if (!payload.place_id || !payload.place_name) {
         setError("place_id and place_name are required");
@@ -412,6 +418,20 @@ export default function ExplorerPassAdminPage() {
                   }
                 />
                 <Field
+                  label="Pass length (hours)"
+                  type="number"
+                  min="1"
+                  max="720"
+                  value={editing.access_hours}
+                  onChange={(v) => setEditing({ ...editing, access_hours: v })}
+                  placeholder="24"
+                  hint={
+                    editing.access_hours
+                      ? `A one-place pass lasts ${editing.access_hours} h`
+                      : `Leave blank to use the default (${config.single_access_hours} h)`
+                  }
+                />
+                <Field
                   label="Place type (optional)"
                   value={editing.place_type}
                   onChange={(v) => setEditing({ ...editing, place_type: v })}
@@ -476,6 +496,9 @@ export default function ExplorerPassAdminPage() {
                         <span>
                           🌍 ₹{p.price_paise_foreign != null ? (p.price_paise_foreign / 100).toFixed(2) : "default"}
                         </span>
+                        <span>
+                          ⏱ {p.access_hours != null ? `${p.access_hours} h` : "default hours"}
+                        </span>
                         {p.place_type && <span className="text-white/40">· {p.place_type}</span>}
                       </div>
                       {p.notes && (
@@ -494,6 +517,7 @@ export default function ExplorerPassAdminPage() {
                             lat: p.lat ?? null,
                             lng: p.lng ?? null,
                             notes: p.notes || "",
+                            access_hours: p.access_hours ?? "",
                           })
                         }
                         className="text-xs px-2 py-1 rounded border border-white/15 hover:bg-white/5"
