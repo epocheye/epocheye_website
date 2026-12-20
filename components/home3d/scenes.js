@@ -13,7 +13,6 @@ import {
 	logo,
 	globe,
 	india,
-	network,
 	phone,
 	pyramids,
 	taj,
@@ -38,7 +37,6 @@ export const SHAPES = {
 	angkor: { make: (N) => angkor(N), pose: { rx: 0.25, ry: 0.5, spin: 0.1, w: 5.2, h: 4.2 }, caption: "Angkor Wat · 1150" },
 	terraces: { make: (N) => terraces(N), pose: { rx: 0.35, ry: 0.3, spin: 0.08, w: 6.4, h: 3.6 }, caption: "Machu Picchu · 1450" },
 	globe: { make: (N, d) => globe(N, d.geo), needs: ["geo"], pose: { rx: 0, ry: 0, w: 5.6, h: 5.6, globe: true }, caption: "8 sites · 5 continents · 177 countries", anchors: GLOBE_ANCHORS },
-	network: { make: (N) => network(N), pose: { rx: 0.1, ry: 0, spin: 0.07, w: 7.6, h: 4.8 }, caption: "The creator network" },
 	logo: { make: (N, d) => logo(N, d.mark), needs: ["mark"], pose: { rx: 0, ry: -0.15, sway: 0.45, w: 6, h: 6 }, caption: "Epocheye" },
 };
 

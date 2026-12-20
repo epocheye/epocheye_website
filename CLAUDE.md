@@ -57,7 +57,7 @@ Run both concurrently: `npm run dev` (root) + `cd backend && npm run dev`.
 
 - `/` — Marketing landing page (sections in `components/sections/`)
 - `/login` — Main app auth
-- `/creators` and `/creators/:path*` — Redirect to dedicated creators app at `https://creators.epocheye.com`
+- `/creators` and `/creators/:path*` — Redirect to `/` (the creators program was taken off the main site on 2026-12-20; no public page links to `https://creators.epocheye.com`)
 - Creator auth + dashboard are served from `apps/creators` using `/login`, `/signup`, `/dashboard/**`
 - `/r/[code]` — Referral click tracking route handler (records click, redirects to `/?ref=CODE`)
 

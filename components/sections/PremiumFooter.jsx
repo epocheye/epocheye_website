@@ -14,7 +14,6 @@ const productLinks = [
 
 const companyLinks = [
 	{ label: "About", href: "/about" },
-	{ label: "Creators", href: "https://creators.epocheye.com" },
 	{ label: "Blog", href: "/blog" },
 	{ label: "Investors", href: "/investors" },
 ];
@@ -35,11 +34,6 @@ const socialLinks = [
 		href: "https://www.linkedin.com/company/epocheye/",
 		Icon: Linkedin,
 	},
-];
-
-const creatorsUpdates = [
-	"Applications for the Creators Program are now open globally.",
-	"Live creator dashboard now tracks clicks, conversions, and payouts.",
 ];
 
 const PremiumFooter = () => {
@@ -68,49 +62,6 @@ const PremiumFooter = () => {
 						Get it on Google Play
 						<ArrowRight className="w-4 h-4" aria-hidden="true" />
 					</a>
-
-					<div className="max-w-5xl mx-auto mt-14 rounded-3xl overflow-hidden border border-white/15 bg-black/45 backdrop-blur-sm text-left">
-						<div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-0">
-							<div className="p-7 sm:p-8 lg:p-10">
-								<p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-white/55 mb-3">
-									Creators Program News
-								</p>
-								<h3 className="font-instrument-serif font-semibold text-white text-2xl sm:text-3xl leading-tight mb-4">
-									The creator partner program is now live.
-								</h3>
-								<p className="text-white/62 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
-									Apply for your creator code, publish to your audience,
-									and track clicks, conversions, and payout requests in
-									one dashboard.
-								</p>
-								<Link
-									href="https://creators.epocheye.com"
-									className="inline-flex items-center rounded-full border border-white/35 px-5 py-2.5 text-[11px] font-semibold tracking-[0.16em] uppercase text-white transition-colors duration-300 hover:bg-white hover:text-black">
-									Apply as Creator
-								</Link>
-								<ul className="mt-6 space-y-2">
-									{creatorsUpdates.map((update) => (
-										<li
-											key={update}
-											className="text-white/55 text-sm leading-relaxed">
-											{update}
-										</li>
-									))}
-								</ul>
-							</div>
-
-							<div className="relative min-h-[220px] lg:min-h-full">
-								<Image
-									src="/img12.webp"
-									alt="Creator-focused heritage scene"
-									fill
-									sizes="(max-width: 1024px) 100vw, 40vw"
-									className="object-cover"
-								/>
-								<div className="absolute inset-0 bg-linear-to-t lg:bg-linear-to-r from-black/75 via-black/25 to-black/10" />
-							</div>
-						</div>
-					</div>
 				</div>
 
 				{/* Divider */}

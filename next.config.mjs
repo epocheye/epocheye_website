@@ -34,18 +34,18 @@ const nextConfig = {
     optimizePackageImports: ['gsap', 'lucide-react', 'framer-motion', 'motion'],
   },
 
-  // Legacy route redirects after creators app split
   async redirects() {
     return [
+      // The creators program is off the site for now: old /creators links land on the homepage.
       {
         source: '/creators',
-        destination: 'https://creators.epocheye.com',
-        permanent: true,
+        destination: '/',
+        permanent: false,
       },
       {
         source: '/creators/:path*',
-        destination: 'https://creators.epocheye.com/:path*',
-        permanent: true,
+        destination: '/',
+        permanent: false,
       },
       // Pre-orders are closed: old and shared /preorder links land on the homepage.
       {

@@ -6,7 +6,6 @@ const ITEMS = [
 	{ id: "capabilities", label: "Stack" },
 	{ id: "how-it-works", label: "How" },
 	{ id: "destinations", label: "Atlas" },
-	{ id: "creators", label: "Network" },
 	{ id: "team", label: "Team" },
 ];
 

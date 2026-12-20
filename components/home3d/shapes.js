@@ -1068,63 +1068,6 @@ export const GLOBE_ANCHORS = DESTINATIONS.map((d, k) => {
 	return { id: `dest-${k}`, pos: [x, y, z] };
 });
 
-/* ───────────────────────── The network: creators, connected ───────────────────────── */
-
-export function network(N) {
-	const r0 = rng(15);
-	const nodes = Array.from({ length: 84 }, (_, i) => {
-		if (i === 0) return [0, 0, 0];
-		const th = r0() * TAU;
-		const ph = Math.acos(2 * r0() - 1);
-		const rad = 1.1 + Math.pow(r0(), 0.6) * 1.9;
-		return [rad * Math.sin(ph) * Math.cos(th) * 1.35, rad * Math.cos(ph) * 0.85, rad * Math.sin(ph) * Math.sin(th)];
-	});
-	const edges = [];
-	nodes.forEach((a, i) => {
-		const near = nodes
-			.map((b, k) => [k, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])])
-			.filter(([k]) => k !== i)
-			.sort((x, y) => x[1] - y[1])
-			.slice(0, 3);
-		near.forEach(([k]) => edges.push([i, k]));
-		if (i > 0 && i % 7 === 0) edges.push([i, 0]); // spokes to the centre: Epocheye
-	});
-	return build(
-		N,
-		[
-			{
-				share: 0.5,
-				fn: (o, r) => {
-					const [i, k] = edges[Math.floor(r() * edges.length)];
-					const t = r();
-					const a = nodes[i];
-					const b = nodes[k];
-					o.x = lerp(a[0], b[0], t);
-					o.y = lerp(a[1], b[1], t);
-					o.z = lerp(a[2], b[2], t);
-					o.a = k === 0 ? 0.6 : 0;
-				},
-			},
-			{
-				share: 0.5,
-				fn: (o, r) => {
-					const i = r() < 0.12 ? 0 : Math.floor(r() * nodes.length);
-					const c = nodes[i];
-					const size = i === 0 ? 0.42 : 0.1 + (i % 5) * 0.02;
-					const th = r() * TAU;
-					const ph = Math.acos(2 * r() - 1);
-					const rad = size * Math.cbrt(r());
-					o.x = c[0] + rad * Math.sin(ph) * Math.cos(th);
-					o.y = c[1] + rad * Math.cos(ph);
-					o.z = c[2] + rad * Math.sin(ph) * Math.sin(th);
-					o.a = i === 0 || i % 6 === 0 ? 1 : 0;
-				},
-			},
-		],
-		16
-	);
-}
-
 /* ───────────────────────── The team: the Epocheye mark ───────────────────────── */
 
 /**

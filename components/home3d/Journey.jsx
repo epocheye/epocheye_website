@@ -37,7 +37,6 @@ const STEPS = [
 	{ shape: "video", side: "left" },
 	{ shape: "eras", side: "right" },
 	{ shape: "globe", side: "left" },
-	{ shape: "network", side: "right" },
 	{ shape: "logo", side: "left" },
 ];
 
@@ -455,56 +454,10 @@ function Destinations({ active }) {
 	);
 }
 
-/** Creators: how it works as three words joined by lines that draw themselves, then two plain links. */
-function Network() {
-	return (
-		<>
-			<Label>07 — The network</Label>
-			<h2 className={`${headline} mt-5`} style={{ fontSize: "clamp(40px, 5.6vw, 84px)" }}>
-				<Words text="Built with the people who tell these stories." />
-			</h2>
-			<p className="mono-label mt-7 flex items-center gap-2 text-[10px] text-signal" data-fade>
-				<span className="h-1.5 w-1.5 animate-pulse rounded-full bg-signal" aria-hidden="true" />
-				Creators Program · applications open
-			</p>
-			<ol className="mt-4 flex flex-wrap items-center gap-3 font-serif text-3xl text-bone md:text-5xl" data-fade>
-				{["Apply", "Get verified", "Earn"].map((w, i) => (
-					<li key={w} className="flex items-center gap-3">
-						{i > 0 && <span data-draw className="block h-px w-6 origin-left bg-signal md:w-12" aria-hidden="true" />}
-						<span className={i === 2 ? "italic text-signal" : ""}>{w}</span>
-					</li>
-				))}
-			</ol>
-			<p className={`${body} mt-5 max-w-md`} data-fade>
-				Turn heritage storytelling into income, and earn on every booking you drive. Clicks, conversions and UPI payouts update live on
-				your dashboard: every rupee in the open.
-			</p>
-			<div className="mt-7 flex flex-wrap gap-x-8 gap-y-3" data-fade>
-				{[
-					["Apply as a creator", "https://creators.epocheye.com"],
-					["Creator login", "https://creators.epocheye.com"],
-				].map(([t, href], i) => (
-					<a
-						key={t}
-						href={href}
-						target="_blank"
-						rel="noopener noreferrer"
-						className={`link-sweep group font-serif text-2xl md:text-3xl ${i === 0 ? "text-signal" : "text-bone"}`}>
-						{t} <span className="inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
-					</a>
-				))}
-			</div>
-			<p className="mono-label mt-8 text-[10px] text-bone-faint" data-fade>
-				Verified by historians / 100% accurate sources / Expert-curated content
-			</p>
-		</>
-	);
-}
-
 function Team() {
 	return (
 		<>
-			<Label>08 — The team</Label>
+			<Label>07 — The team</Label>
 			<h2 className={`${headline} mt-5`} style={{ fontSize: "clamp(52px, 8vw, 124px)" }}>
 				<Words text="Operators," />
 				<br />
@@ -720,10 +673,7 @@ export default function Journey() {
 				<Step index={11} side="left" id="destinations">
 					<Destinations active={step === 11} />
 				</Step>
-				<Step index={12} side="right" id="creators" wide>
-					<Network />
-				</Step>
-				<Step index={13} side="left" id="team">
+				<Step index={12} side="left" id="team">
 					<Team />
 				</Step>
 			</div>
