@@ -1,0 +1,1178 @@
+{
+ "preset": "high",
+ "input": "keyboard",
+ "first_load": {
+  "animal_models_requested": [],
+  "after_walking_to_the_horse": [
+   "horse.glb"
+  ],
+  "after_walking_to_the_elephant": [
+   "horse.glb",
+   "elephant.glb"
+  ]
+ },
+ "limits": [
+  {
+   "label": "horse at the ditch from the east",
+   "ride": "horse-1",
+   "from": [
+    312,
+    150
+   ],
+   "to": [
+    230,
+    150
+   ],
+   "stopped": true,
+   "end": [
+    270.3,
+    150
+   ],
+   "travelled_m": 41.7,
+   "left_to_target_m": 40.3,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 81.64,
+   "closest_at": {
+    "ms": 0,
+    "ride_speed": 0,
+    "person": 10
+   },
+   "set_down_beside_m": 81.64,
+   "top_speed": 7.6,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "horse at the ditch from the north",
+   "ride": "horse-1",
+   "from": [
+    95,
+    363
+   ],
+   "to": [
+    60,
+    290
+   ],
+   "stopped": true,
+   "end": [
+    85,
+    342.2
+   ],
+   "travelled_m": 23.1,
+   "left_to_target_m": 57.9,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 79.59,
+   "closest_at": {
+    "ms": 8315,
+    "ride_speed": 0,
+    "person": 12
+   },
+   "set_down_beside_m": 102.55,
+   "top_speed": 7.58,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0.01
+   }
+  },
+  {
+   "label": "horse at the south ditch",
+   "ride": "horse-1",
+   "from": [
+    0,
+    -180
+   ],
+   "to": [
+    0,
+    -95
+   ],
+   "stopped": true,
+   "end": [
+    0,
+    -156.2
+   ],
+   "travelled_m": 23.8,
+   "left_to_target_m": 61.2,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 113.81,
+   "closest_at": {
+    "ms": 8430,
+    "ride_speed": 0,
+    "person": 2
+   },
+   "set_down_beside_m": 131.79,
+   "top_speed": 7.58,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0.03
+   }
+  },
+  {
+   "label": "horse at the causeway and gate",
+   "ride": "horse-1",
+   "from": [
+    312,
+    74
+   ],
+   "to": [
+    250,
+    77
+   ],
+   "stopped": true,
+   "end": [
+    279.1,
+    75.6
+   ],
+   "travelled_m": 32.9,
+   "left_to_target_m": 29.1,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 15.08,
+   "closest_at": {
+    "ms": 9547,
+    "ride_speed": 0,
+    "person": 10
+   },
+   "set_down_beside_m": 30.75,
+   "top_speed": 7.6,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "horse at the outwork",
+   "ride": "horse-1",
+   "from": [
+    312,
+    40
+   ],
+   "to": [
+    262,
+    48
+   ],
+   "stopped": true,
+   "end": [
+    274.7,
+    46
+   ],
+   "travelled_m": 37.8,
+   "left_to_target_m": 12.9,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 14.27,
+   "closest_at": {
+    "ms": 10208,
+    "ride_speed": 0,
+    "person": 10
+   },
+   "set_down_beside_m": 40.35,
+   "top_speed": 7.6,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "horse at the map edge",
+   "ride": "horse-1",
+   "from": [
+    300,
+    100
+   ],
+   "to": [
+    420,
+    100
+   ],
+   "stopped": true,
+   "end": [
+    321.8,
+    100
+   ],
+   "travelled_m": 21.8,
+   "left_to_target_m": 98.2,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 44.83,
+   "closest_at": {
+    "ms": 0,
+    "ride_speed": 0,
+    "person": 10
+   },
+   "set_down_beside_m": 44.83,
+   "top_speed": 7.57,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "elephant at the palace court",
+   "ride": "elephant-1",
+   "from": [
+    -60,
+    50
+   ],
+   "to": [
+    -10,
+    -10
+   ],
+   "stopped": true,
+   "end": [
+    -47.8,
+    35.4
+   ],
+   "travelled_m": 19,
+   "left_to_target_m": 59.1,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 23.03,
+   "closest_at": {
+    "ms": 16095,
+    "ride_speed": 0,
+    "person": 2
+   },
+   "set_down_beside_m": 41.52,
+   "top_speed": 1.7,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "elephant at the palace from the avenue end",
+   "ride": "elephant-1",
+   "from": [
+    -62,
+    62
+   ],
+   "to": [
+    0,
+    20
+   ],
+   "stopped": true,
+   "end": [
+    -38.4,
+    46
+   ],
+   "travelled_m": 28.5,
+   "left_to_target_m": 46.4,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 2.32,
+   "closest_at": {
+    "ms": 16544,
+    "ride_speed": 1.7,
+    "person": 7
+   },
+   "set_down_beside_m": 38.79,
+   "top_speed": 1.7,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "elephant off the avenue, north",
+   "ride": "elephant-1",
+   "from": [
+    -160,
+    88
+   ],
+   "to": [
+    -150,
+    150
+   ],
+   "stopped": true,
+   "end": [
+    -159.2,
+    92.8
+   ],
+   "travelled_m": 4.9,
+   "left_to_target_m": 57.9,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 5.3,
+   "closest_at": {
+    "ms": 7737,
+    "ride_speed": 0,
+    "person": 8
+   },
+   "set_down_beside_m": 11.05,
+   "top_speed": 1.67,
+   "slowed_before_stopping": false,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "elephant off the avenue, south",
+   "ride": "elephant-1",
+   "from": [
+    -160,
+    86
+   ],
+   "to": [
+    -175,
+    20
+   ],
+   "stopped": true,
+   "end": [
+    -160.8,
+    82.6
+   ],
+   "travelled_m": 3.5,
+   "left_to_target_m": 64.2,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 1.64,
+   "closest_at": {
+    "ms": 867,
+    "ride_speed": 1.15,
+    "person": 8
+   },
+   "set_down_beside_m": 2.38,
+   "top_speed": 1.61,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "elephant at the avenue's west end",
+   "ride": "elephant-1",
+   "from": [
+    -240,
+    100
+   ],
+   "to": [
+    -320,
+    112
+   ],
+   "stopped": true,
+   "end": [
+    -266.6,
+    104
+   ],
+   "travelled_m": 26.9,
+   "left_to_target_m": 54,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 5.36,
+   "closest_at": {
+    "ms": 3079,
+    "ride_speed": 1.67,
+    "person": 10
+   },
+   "set_down_beside_m": 6.26,
+   "top_speed": 1.7,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "elephant at the inclosure wall",
+   "ride": "elephant-1",
+   "from": [
+    -70,
+    66
+   ],
+   "to": [
+    -20,
+    96
+   ],
+   "stopped": true,
+   "end": [
+    -60.3,
+    71.8
+   ],
+   "travelled_m": 11.3,
+   "left_to_target_m": 47,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 1.98,
+   "closest_at": {
+    "ms": 10583,
+    "ride_speed": 0,
+    "person": 5
+   },
+   "set_down_beside_m": 7.79,
+   "top_speed": 1.7,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "cart up the palace steps",
+   "ride": "cart-1",
+   "from": [
+    -3,
+    -32
+   ],
+   "to": [
+    -3,
+    12
+   ],
+   "stopped": true,
+   "end": [
+    -3,
+    -8.1
+   ],
+   "travelled_m": 23.9,
+   "left_to_target_m": 20.1,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 15.05,
+   "closest_at": {
+    "ms": 5140,
+    "ride_speed": 3.6,
+    "person": 3
+   },
+   "set_down_beside_m": 17.21,
+   "top_speed": 3.6,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "cart at the platform, east",
+   "ride": "cart-1",
+   "from": [
+    34,
+    12
+   ],
+   "to": [
+    6,
+    12
+   ],
+   "stopped": true,
+   "end": [
+    18.6,
+    12
+   ],
+   "travelled_m": 15.4,
+   "left_to_target_m": 12.6,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 16.07,
+   "closest_at": {
+    "ms": 0,
+    "ride_speed": 0,
+    "person": 6
+   },
+   "set_down_beside_m": 16.07,
+   "top_speed": 3.6,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "cart at the platform, west",
+   "ride": "cart-1",
+   "from": [
+    -46,
+    12
+   ],
+   "to": [
+    -16,
+    12
+   ],
+   "stopped": true,
+   "end": [
+    -27.6,
+    12
+   ],
+   "travelled_m": 18.4,
+   "left_to_target_m": 11.6,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 8.23,
+   "closest_at": {
+    "ms": 0,
+    "ride_speed": 0,
+    "person": 2
+   },
+   "set_down_beside_m": 8.23,
+   "top_speed": 3.6,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "cart at the platform, north",
+   "ride": "cart-1",
+   "from": [
+    -4,
+    46
+   ],
+   "to": [
+    -4,
+    10
+   ],
+   "stopped": true,
+   "end": [
+    -4,
+    30.6
+   ],
+   "travelled_m": 15.4,
+   "left_to_target_m": 20.6,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 14.16,
+   "closest_at": {
+    "ms": 7708,
+    "ride_speed": 0,
+    "person": 6
+   },
+   "set_down_beside_m": 17.8,
+   "top_speed": 3.6,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "cart into the tank",
+   "ride": "cart-1",
+   "from": [
+    150,
+    28
+   ],
+   "to": [
+    172,
+    36
+   ],
+   "stopped": true,
+   "end": [
+    152.7,
+    29
+   ],
+   "travelled_m": 2.9,
+   "left_to_target_m": 20.5,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 33.82,
+   "closest_at": {
+    "ms": 5099,
+    "ride_speed": 0,
+    "person": 13
+   },
+   "set_down_beside_m": 37,
+   "top_speed": 2.75,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "cart at the ditch",
+   "ride": "cart-1",
+   "from": [
+    292,
+    150
+   ],
+   "to": [
+    235,
+    150
+   ],
+   "stopped": true,
+   "end": [
+    270.7,
+    150
+   ],
+   "travelled_m": 21.3,
+   "left_to_target_m": 35.7,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 76.19,
+   "closest_at": {
+    "ms": 10388,
+    "ride_speed": 0,
+    "person": 1
+   },
+   "set_down_beside_m": 84.83,
+   "top_speed": 3.6,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  }
+ ],
+ "people": [
+  {
+   "label": "horse at a person, gallop",
+   "ride": "horse-1",
+   "person_at": [
+    302,
+    115
+   ],
+   "stopped": true,
+   "end": [
+    302,
+    117.6
+   ],
+   "travelled_m": 32.4,
+   "left_to_target_m": 37.6,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 1.6,
+   "closest_at": {
+    "ms": 5552,
+    "ride_speed": 0,
+    "person": 8
+   },
+   "set_down_beside_m": 34,
+   "top_speed": 7.6,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "horse at a person, walk",
+   "ride": "horse-1",
+   "person_at": [
+    302,
+    118
+   ],
+   "stopped": true,
+   "end": [
+    302,
+    120.6
+   ],
+   "travelled_m": 9.4,
+   "left_to_target_m": 14.6,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 1.6,
+   "closest_at": {
+    "ms": 5315,
+    "ride_speed": 0.1,
+    "person": 8
+   },
+   "set_down_beside_m": 11,
+   "top_speed": 2,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "elephant at a person",
+   "ride": "elephant-1",
+   "person_at": [
+    -132.5,
+    83
+   ],
+   "stopped": true,
+   "end": [
+    -136.3,
+    83.7
+   ],
+   "travelled_m": 13.9,
+   "left_to_target_m": 21.6,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 1.6,
+   "closest_at": {
+    "ms": 9081,
+    "ride_speed": 0.11,
+    "person": 5
+   },
+   "set_down_beside_m": 15.46,
+   "top_speed": 1.7,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "cart at a person",
+   "ride": "cart-1",
+   "person_at": [
+    -75,
+    69
+   ],
+   "stopped": true,
+   "end": [
+    -79.1,
+    69.8
+   ],
+   "travelled_m": 11.1,
+   "left_to_target_m": 19.5,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 1.6,
+   "closest_at": {
+    "ms": 4035,
+    "ride_speed": 0,
+    "person": 1
+   },
+   "set_down_beside_m": 7.99,
+   "top_speed": 3.59,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  }
+ ],
+ "walkers": [
+  {
+   "label": "horse down the approach road",
+   "ride": "horse-1",
+   "stopped": false,
+   "end": [
+    276.7,
+    56.6
+   ],
+   "travelled_m": 36.5,
+   "left_to_target_m": 5.5,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 0.86,
+   "closest_at": {
+    "ms": 14896,
+    "ride_speed": 0.49,
+    "person": 5
+   },
+   "set_down_beside_m": 39.15,
+   "top_speed": 2,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0.02
+   }
+  },
+  {
+   "label": "horse at a gallop down the approach road",
+   "ride": "horse-1",
+   "stopped": true,
+   "end": [
+    276.5,
+    54.7
+   ],
+   "travelled_m": 43.1,
+   "left_to_target_m": 8.2,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 4.12,
+   "closest_at": {
+    "ms": 2948,
+    "ride_speed": 7.59,
+    "person": 5
+   },
+   "set_down_beside_m": 21.16,
+   "top_speed": 7.6,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0.02
+   }
+  },
+  {
+   "label": "elephant along the avenue",
+   "ride": "elephant-1",
+   "stopped": false,
+   "end": [
+    -166.5,
+    92.2
+   ],
+   "travelled_m": 71.5,
+   "left_to_target_m": 34,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 0.56,
+   "closest_at": {
+    "ms": 22872,
+    "ride_speed": 0,
+    "person": 1
+   },
+   "set_down_beside_m": 62.81,
+   "top_speed": 1.7,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "elephant along the avenue, the other way",
+   "ride": "elephant-1",
+   "stopped": false,
+   "end": [
+    -130.6,
+    85.8
+   ],
+   "travelled_m": 75.7,
+   "left_to_target_m": 31.1,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 2.71,
+   "closest_at": {
+    "ms": 43205,
+    "ride_speed": 1.7,
+    "person": 8
+   },
+   "set_down_beside_m": 24.16,
+   "top_speed": 1.7,
+   "slowed_before_stopping": false,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "cart along the avenue",
+   "ride": "cart-1",
+   "stopped": false,
+   "end": [
+    -174.7,
+    92.4
+   ],
+   "travelled_m": 107.5,
+   "left_to_target_m": 15.7,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 1.8,
+   "closest_at": {
+    "ms": 30841,
+    "ride_speed": 1.3,
+    "person": 8
+   },
+   "set_down_beside_m": 2.75,
+   "top_speed": 3.6,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  },
+  {
+   "label": "cart through the court",
+   "ride": "cart-1",
+   "stopped": false,
+   "end": [
+    28.1,
+    -30.8
+   ],
+   "travelled_m": 73.7,
+   "left_to_target_m": 4,
+   "parts_over_a_limit": 0,
+   "closest_person_m": 1.01,
+   "closest_at": {
+    "ms": 19956,
+    "ride_speed": 3.6,
+    "person": 11
+   },
+   "set_down_beside_m": 15.62,
+   "top_speed": 3.6,
+   "slowed_before_stopping": true,
+   "label_missing": 0,
+   "audit": {
+    "no_ride": 0,
+    "water": 0,
+    "map_edge": 0,
+    "zone": 0,
+    "ditch": 0,
+    "raised": 0
+   }
+  }
+ ],
+ "boarding": [
+  {
+   "label": "horse in the open",
+   "ride": "horse-1",
+   "got_down": true,
+   "riding_after": null,
+   "inside_a_collider": false,
+   "can_stand": true,
+   "on_connected_ground": true,
+   "from_ride_m": 1.2
+  },
+  {
+   "label": "horse against the ditch line",
+   "ride": "horse-1",
+   "got_down": true,
+   "riding_after": null,
+   "inside_a_collider": false,
+   "can_stand": true,
+   "on_connected_ground": true,
+   "from_ride_m": 1.2
+  },
+  {
+   "label": "elephant on the avenue",
+   "ride": "elephant-1",
+   "got_down": true,
+   "riding_after": null,
+   "inside_a_collider": false,
+   "can_stand": true,
+   "on_connected_ground": true,
+   "from_ride_m": 1.2
+  },
+  {
+   "label": "elephant by the inclosure wall",
+   "ride": "elephant-1",
+   "got_down": true,
+   "riding_after": null,
+   "inside_a_collider": false,
+   "can_stand": true,
+   "on_connected_ground": true,
+   "from_ride_m": 1.2
+  },
+  {
+   "label": "cart beside the palace",
+   "ride": "cart-1",
+   "got_down": true,
+   "riding_after": null,
+   "inside_a_collider": false,
+   "can_stand": true,
+   "on_connected_ground": true,
+   "from_ride_m": 1.2
+  }
+ ],
+ "controls": [
+  {
+   "ride": "horse-1",
+   "prompt": "E\nRide the horse",
+   "notice_ok": true,
+   "moved_m": 3.54,
+   "got_down": true
+  },
+  {
+   "ride": "elephant-1",
+   "prompt": "E\nRide the elephant",
+   "notice_ok": true,
+   "moved_m": 2.7,
+   "got_down": true
+  },
+  {
+   "ride": "cart-1",
+   "prompt": "E\nRide the bullock cart",
+   "notice_ok": true,
+   "moved_m": 6.16,
+   "got_down": true
+  }
+ ],
+ "shots": [
+  "horse_side",
+  "horse_rear",
+  "elephant_side",
+  "elephant_rear"
+ ],
+ "walk_round": [
+  {
+   "ride": "horse-1",
+   "from_deg": 0,
+   "arrived": true,
+   "closest_m": 0.42,
+   "seconds": 9.7
+  },
+  {
+   "ride": "horse-1",
+   "from_deg": 90,
+   "arrived": true,
+   "closest_m": 0.42,
+   "seconds": 10
+  },
+  {
+   "ride": "horse-1",
+   "from_deg": 180,
+   "arrived": true,
+   "closest_m": 0.42,
+   "seconds": 9.7
+  },
+  {
+   "ride": "horse-1",
+   "from_deg": -90,
+   "arrived": true,
+   "closest_m": 0.42,
+   "seconds": 10.6
+  },
+  {
+   "ride": "horse-1",
+   "from_deg": 40,
+   "arrived": true,
+   "closest_m": 0.42,
+   "seconds": 9.6
+  },
+  {
+   "ride": "elephant-1",
+   "from_deg": 0,
+   "arrived": true,
+   "closest_m": 0.42,
+   "seconds": 12.1
+  },
+  {
+   "ride": "elephant-1",
+   "from_deg": 90,
+   "arrived": true,
+   "closest_m": 0.42,
+   "seconds": 13.3
+  },
+  {
+   "ride": "elephant-1",
+   "from_deg": 180,
+   "arrived": true,
+   "closest_m": 0.42,
+   "seconds": 12.1
+  },
+  {
+   "ride": "elephant-1",
+   "from_deg": -90,
+   "arrived": true,
+   "closest_m": 0.42,
+   "seconds": 13.3
+  },
+  {
+   "ride": "elephant-1",
+   "from_deg": 40,
+   "arrived": true,
+   "closest_m": 0.42,
+   "seconds": 12.1
+  }
+ ],
+ "errors": [],
+ "failed": [],
+ "failed_boarding": [],
+ "failed_walk_round": [],
+ "failed_controls": []
+}

@@ -49,6 +49,21 @@
         "DATABASE_URL": "postgres://measure:none@127.0.0.1:1/none",
         "NEON_DATABASE_URL": "postgres://measure:none@127.0.0.1:1/none"
       }
+    },
+    {
+      "name": "dev-nodb",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "next",
+        "dev",
+        "-p",
+        "3140"
+      ],
+      "port": 3140,
+      "env": {
+        "DATABASE_URL": "postgres://nobody:none@127.0.0.1:1/none",
+        "NEON_DATABASE_URL": "postgres://nobody:none@127.0.0.1:1/none"
+      }
     }
   ]
 }
