@@ -41,7 +41,6 @@ export const metadata = {
   },
 };
 
-import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
@@ -56,10 +55,6 @@ export default function RootLayout({ children }) {
         <SiteFontPreload />
         <JsonLd data={[organization(), website()]} />
         {children}
-        <Script 
-          src="https://tally.so/widgets/embed.js" 
-          strategy="lazyOnload"
-        />
         <Analytics />
         <SpeedInsights />
         {GA_ID ? <GoogleAnalytics id={GA_ID} /> : null}

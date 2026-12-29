@@ -47,6 +47,10 @@ const nextConfig = {
         destination: '/',
         permanent: false,
       },
+      // Other names people and app stores try for the policy pages.
+      { source: '/privacy-policy', destination: '/privacy', permanent: true },
+      { source: '/terms-of-service', destination: '/terms', permanent: true },
+      { source: '/acceptable-use', destination: '/user-policy', permanent: true },
       // Bangalore Fort was taken out of the app (2026-12-29), so its page is unpublished.
       {
         source: '/monuments/bangalore-fort',
