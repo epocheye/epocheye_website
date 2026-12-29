@@ -77,6 +77,11 @@ const monument = {
 export default monument;
 ```
 
+**Pictures (optional):** `images: [{ src, width, height, alt, caption, credit, licence, licenceUrl, url }]`.
+The file goes in `public/monuments/` under a new name (media is cached for a year). The first
+picture sits under the opening answer. CC BY pictures need `licenceUrl` and `url`; the guard
+checks this and that the file exists. Victoria Memorial and the Indian Museum have none yet.
+
 **Paragraph object:**
 
 ```js

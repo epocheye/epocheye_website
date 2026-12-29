@@ -19,25 +19,24 @@ export const viewport = {
 export const metadata = {
   // Hard-coded canonical host: www.epocheye.com (apex and epocheye.app redirect here).
   metadataBase: new URL(SITE_URL),
-  title: "Epocheye (Epoch Eye): monuments as the record describes them",
+  title: "Epocheye (Epoch Eye): AR app for Indian monuments",
   description: ONE_LINER,
   applicationName: SITE_NAME,
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: "Epocheye (Epoch Eye): monuments as the record describes them",
+    title: "Epocheye (Epoch Eye): AR app for Indian monuments",
     description: ONE_LINER,
   },
   twitter: {
     card: "summary_large_image",
     site: "@epocheyeinc",
-    title: "Epocheye (Epoch Eye): monuments as the record describes them",
+    title: "Epocheye (Epoch Eye): AR app for Indian monuments",
     description: ONE_LINER,
   },
   icons: {
     icon: [
-      { url: "/logo-black.png", media: "(prefers-color-scheme: light)" },
-      // { url: "/logo-white.png", media: "(prefers-color-scheme: dark)" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
     ],
   },
 };

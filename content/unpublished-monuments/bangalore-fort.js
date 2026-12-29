@@ -1,3 +1,6 @@
+// UNPUBLISHED 2026-12-29: Bangalore Fort was taken out of the app, so nothing imports this file and
+// /monuments/bangalore-fort redirects to /monuments. To publish it again, move it back to
+// lib/monuments/, add it to lib/monuments/index.js and live.js, and drop the redirect in next.config.mjs.
 // Bangalore Fort, Bengaluru. Follows docs/seo/monument-content-spec.md.
 // Evidence basis: heritage_assets/bangalore-fort/research/evidence.md, phaseA-addendum.md
 // (which supersedes evidence.md where marked), fabric-measured.md, georeference.md and
@@ -13,7 +16,7 @@ const monument = {
 	country: "IN",
 	geo: { lat: 12.962888, lng: 77.575938 },
 	wikidata: "Q4855049",
-	live: true,
+	live: false,
 	updated: "2026-09-30",
 	seo: {
 		title: "Bangalore Fort: what it looked like before demolition",

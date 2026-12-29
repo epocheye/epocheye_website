@@ -1,5 +1,12 @@
 # Play Store listing: current state and proposal (2026-09-30)
 
+> **Update 2026-12-29: Bangalore Fort is out of the app.** The live listing still names it. In Play Console:
+> - change "Epocheye works at four places:" to "Epocheye works at three places:"
+> - delete the whole "Bangalore Fort, Bengaluru" bullet
+> - remove it from the short description and screenshots if it appears there
+>
+> Everything below about the Fort is out of date.
+
 Package: `com.epocheye`. Paste the approved text in Play Console → Grow → Store presence → Main store listing. Claude cannot change the listing.
 
 ## Current listing

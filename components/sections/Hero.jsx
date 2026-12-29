@@ -73,7 +73,8 @@ const Hero = () => {
 					playsInline
 					preload="metadata"
 					aria-hidden="true">
-					<source src="/bg_vid.webm" type="video/webm" />
+					<source src="/bg_vid-720-v2.webm" type="video/webm" media="(max-width: 767px)" />
+					<source src="/bg_vid-1080-v2.webm" type="video/webm" />
 					<source src="/bg_vid.mp4" type="video/mp4" />
 				</video>
 				{/* Permanent dark overlay for text visibility */}

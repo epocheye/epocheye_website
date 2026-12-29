@@ -2,7 +2,7 @@
 // Guards the rules in docs/seo/monument-content-spec.md for every monument page
 // (lib/monuments/*.js) and WHAT'S GONE episode (lib/whats-gone/index.js).
 // Runs as part of `npm run lint`. Exits 1 on any error.
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -83,6 +83,16 @@ function checkBody(where, doc) {
 	for (const id of Object.keys(doc.sources ?? {})) if (!used.has(id)) warnings.push(`${where}: source "${id}" is never cited`);
 }
 
+// Every picture needs its credit and licence on the page, and must exist in public/.
+function checkImages(where, images = []) {
+	images.forEach((img, i) => {
+		const at = `${where} images[${i}]`;
+		for (const k of ["src", "width", "height", "alt", "caption", "credit", "licence"]) if (!img[k]) err(at, `missing ${k}`);
+		if (/^CC BY/.test(img.licence ?? "") && (!img.licenceUrl || !img.url)) err(at, "CC BY pictures need licenceUrl and url");
+		if (img.src && !existsSync(path.join(root, "public", img.src))) err(at, `no such file: public${img.src}`);
+	});
+}
+
 async function load(file) {
 	return (await import(pathToFileURL(file).href)).default;
 }
@@ -115,6 +125,7 @@ for (const f of monumentFiles) {
 		checkParagraph(`${where} faq[${i}]`, f.a, m.sources);
 	});
 	if (m.experience && !m.experience.summary) err(where, "experience.summary is empty");
+	checkImages(where, m.images);
 	checkBody(where, m);
 }
 
@@ -129,6 +140,7 @@ for (const e of EPISODES) {
 	const ids = (e.sections ?? []).map((s) => s.id).join(",");
 	if (ids !== EPISODE_SECTION_IDS.join(",")) err(where, `sections must be ${EPISODE_SECTION_IDS.join(", ")} in order`);
 	if (!e.published || !e.updated || !e.episode || !e.title) err(where, "needs episode, title, published, updated");
+	checkImages(where, e.images);
 	checkBody(where, e);
 }
 

@@ -58,6 +58,9 @@ export const metadata = {
 	title: TITLE,
 	description: SUBLINE,
 	alternates: { canonical: PATH },
+	// A campaign page reached by shared links. Kept out of search so it does not compete with
+	// /monuments/tipu-summer-palace-bengaluru for the same queries.
+	robots: { index: false, follow: true },
 	openGraph: {
 		type: "website",
 		url: PATH,

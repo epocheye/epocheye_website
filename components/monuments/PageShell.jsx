@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteFooter from "@/components/SiteFooter";
 
 // Plain server-rendered frame for editorial pages: no preloader, no intro, text visible at
 // first paint (the visitor is on a phone at the monument).
@@ -32,11 +33,7 @@ export default function PageShell({ crumbs = [], children }) {
 				</nav>
 			</header>
 			<main className="mx-auto max-w-3xl px-4 pb-24 pt-10 sm:px-8 sm:pt-16">{children}</main>
-			<footer className="border-t border-white/5">
-				<div className="mx-auto max-w-3xl px-4 py-8 text-xs text-white/35 sm:px-8">
-					© Epocheye Private Limited
-				</div>
-			</footer>
+			<SiteFooter />
 		</div>
 	);
 }

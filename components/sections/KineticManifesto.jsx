@@ -20,7 +20,6 @@ const CUBE_FACES = [
 // No counts: docs/canonical_public_claims.md. Live monuments, named exactly.
 const METRICS = [
 	"LIVE AT TIPU SULTAN'S SUMMER PALACE",
-	"BANGALORE FORT",
 	"VICTORIA MEMORIAL",
 	"INDIAN MUSEUM",
 	"BACKED BY STPI · AWS · DRAPER",

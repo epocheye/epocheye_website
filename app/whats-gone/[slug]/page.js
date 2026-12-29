@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Claim, { SourceName } from "@/components/monuments/Claim";
+import MonumentFigure from "@/components/monuments/MonumentFigure";
 import PageShell from "@/components/monuments/PageShell";
 import PlayCta from "@/components/monuments/PlayCta";
 import JsonLd from "@/components/seo/JsonLd";
@@ -58,6 +59,8 @@ export default async function EpisodePage({ params }) {
 						description: e.seo.description,
 						datePublished: e.published,
 						dateModified: e.updated,
+						...(e.images?.length ? { image: e.images.map((i) => `${SITE_URL}${i.src}`) } : {}),
+						author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Epocheye", url: SITE_URL },
 						inLanguage: "en",
 						about: m ? { "@id": `${SITE_URL}/monuments/${m.slug}#place` } : undefined,
 						publisher: { "@id": `${SITE_URL}/#organization` },
@@ -82,6 +85,12 @@ export default async function EpisodePage({ params }) {
 						<Claim key={i} paragraph={p} sources={e.sources} numbers={numbers} size="lead" />
 					))}
 				</section>
+
+				{e.images?.map((image, i) => (
+					<div key={image.src} className="mt-10">
+						<MonumentFigure image={image} priority={i === 0} />
+					</div>
+				))}
 
 				{e.sections.map((s) => (
 					<section key={s.id} id={s.id} className="mt-14 scroll-mt-8">

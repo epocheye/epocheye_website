@@ -6,6 +6,7 @@ import React from "react";
 import Hero from "@/components/sections/Hero";
 import SmoothScroll from "@/components/fx/SmoothScroll";
 import Journey from "@/components/home3d/Journey";
+import SiteFooter from "@/components/SiteFooter";
 
 const Home = () => {
 	return (
@@ -22,6 +23,7 @@ const Home = () => {
 				{/* Below the hero: one cloud of points that becomes each section. */}
 				<Journey />
 			</SmoothScroll>
+			<SiteFooter />
 		</main>
 	);
 };

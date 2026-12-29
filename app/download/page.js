@@ -6,7 +6,7 @@ import { ONE_LINER } from "@/lib/site";
 
 export const metadata = {
 	title: "Download Epocheye",
-	description: "Epocheye is on Google Play. It works at Tipu Sultan's Summer Palace, Bangalore Fort, Victoria Memorial and the Indian Museum.",
+	description: "Epocheye is on Google Play. It works at Tipu Sultan's Summer Palace in Bengaluru, and the Victoria Memorial and Indian Museum in Kolkata.",
 	alternates: { canonical: "/download" },
 };
 

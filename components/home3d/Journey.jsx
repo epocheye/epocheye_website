@@ -164,7 +164,7 @@ function Where() {
 		<>
 			<Label>01 — Where it works</Label>
 			<h2 className={`${headline} mt-5`} style={{ fontSize: "clamp(44px, 6.5vw, 96px)" }}>
-				<Words text="Live at four monuments." />
+				<Words text="Live at three monuments." />
 			</h2>
 			{/* Point at a name: its city lights up on the map. */}
 			<ol className="mt-7 space-y-1" data-fade>
@@ -234,7 +234,7 @@ const STACK = [
 	{
 		n: "01",
 		title: "AR Time Travel",
-		desc: "Stand at the monument and see what the record says was there: Tipu Sultan's Summer Palace as it was painted, Bangalore Fort's lost rampart back on its wall.",
+		desc: "Stand at the monument and see what the record says was there: Tipu Sultan's Summer Palace as it was painted in 1792, rebuilt from the evidence.",
 	},
 	{ n: "02", title: "AI Historian", desc: "A guided narration at Tipu Sultan's Summer Palace, in English and Hindi, stop by stop as you walk the rooms." },
 	{
@@ -344,9 +344,9 @@ function Field() {
 }
 
 const HOW = [
-	["Point", "Aim your phone at any heritage monument in front of you."],
+	["Point", "Aim your phone at one of the monuments where Epocheye is live."],
 	["Scrub", "Drag the timeline to slide through centuries of its history."],
-	["Travel", "Unlock stories and reconstructions verified by historians."],
+	["Travel", "See the reconstruction, with the source behind it named."],
 ];
 
 /**
@@ -427,12 +427,12 @@ function Destinations({ active }) {
 		<>
 			<Label>06 — Where we&apos;re headed</Label>
 			<h2 className={`${headline} mt-5`} style={{ fontSize: "clamp(40px, 6vw, 88px)" }}>
-				<Words text="We're coming to these." />
+				<Words text="Next on our map." />
 			</h2>
 			<p className="mt-6 font-serif text-4xl leading-none text-signal md:text-5xl" aria-live="polite">
 				<ScrambleText text={d.name} />
 			</p>
-			<p className="mono-label mt-2 text-[10px] text-bone-muted">{`${d.place} · ${d.coord} · Coming 2026`}</p>
+			<p className="mono-label mt-2 text-[10px] text-bone-muted">{`${d.place} · ${d.coord} · On the roadmap`}</p>
 			<ol className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] md:text-xs" data-fade>
 				{DESTINATIONS.map((x, k) => (
 					<li key={x.name}>
@@ -476,15 +476,6 @@ function Team() {
 			<a href="mailto:sambit@epocheye.app" className="link-sweep group mt-4 inline-block font-serif text-3xl text-signal md:text-4xl" data-fade>
 				Let&apos;s build the future of heritage <span className="inline-block transition-transform duration-300 group-hover:translate-x-2">→</span>
 			</a>
-			<p className="mono-label mt-10 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-bone-faint" data-fade>
-				<span>© 2026 Epocheye Private Limited</span>
-				<Link href="/privacy" className="hover:text-signal">
-					Privacy
-				</Link>
-				<Link href="/terms" className="hover:text-signal">
-					Terms
-				</Link>
-			</p>
 		</>
 	);
 }
@@ -622,7 +613,7 @@ export default function Journey() {
 							}}
 							className="pointer-events-none absolute left-0 top-0 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-full border border-signal/40 bg-ink/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-signal opacity-0 backdrop-blur"
 							style={{ willChange: "transform" }}>
-							{`${c.name} · 2 live`}
+							{`${c.name} · ${LIVE_MONUMENTS.filter((m) => m.city === c.name).length} live`}
 						</span>
 					))}
 					{DESTINATIONS.map((d, k) => (
