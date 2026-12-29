@@ -1,9 +1,13 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import Claim, { SourceName, TIER_LABEL } from "@/components/monuments/Claim";
+import MonumentFigure from "@/components/monuments/MonumentFigure";
 import PageShell from "@/components/monuments/PageShell";
 import PlayCta from "@/components/monuments/PlayCta";
+import RelatedMonuments from "@/components/monuments/RelatedMonuments";
 import JsonLd from "@/components/seo/JsonLd";
 import { MONUMENTS, getMonument, orderedSources } from "@/lib/monuments";
+import { EPISODES } from "@/lib/whats-gone";
 import { breadcrumbs, faqPage, monumentPage, monumentPlace, softwareApplication } from "@/lib/seo/schema";
 
 export const dynamicParams = false;
@@ -50,6 +54,8 @@ export default async function MonumentPage({ params }) {
 	const sources = orderedSources(m);
 	const numbers = Object.fromEntries(sources.map((s) => [s.id, s.n]));
 	const path = `/monuments/${m.slug}`;
+	const [leadImage, ...moreImages] = m.images ?? [];
+	const episodes = EPISODES.filter((e) => e.monument === m.slug);
 
 	return (
 		<PageShell
@@ -90,6 +96,12 @@ export default async function MonumentPage({ params }) {
 					))}
 				</section>
 
+				{leadImage && (
+					<div className="mt-10">
+						<MonumentFigure image={leadImage} priority />
+					</div>
+				)}
+
 				<div className="my-12 border-y border-white/5 py-8">
 					<PlayCta label={`Open Epocheye at ${m.name}`} />
 				</div>
@@ -104,6 +116,14 @@ export default async function MonumentPage({ params }) {
 						</div>
 					</section>
 				))}
+
+				{moreImages.length > 0 && (
+					<div className="mt-14 space-y-10">
+						{moreImages.map((image) => (
+							<MonumentFigure key={image.src} image={image} />
+						))}
+					</div>
+				)}
 
 				<section id="not-recorded" className="mt-14 scroll-mt-8">
 					<h2 className="mb-2 font-montserrat text-xl font-semibold text-white sm:text-2xl">What no source records</h2>
@@ -142,6 +162,25 @@ export default async function MonumentPage({ params }) {
 						</div>
 					</section>
 				)}
+
+				{episodes.length > 0 && (
+					<section id="whats-gone" className="mt-14 scroll-mt-8">
+						<h2 className="mb-6 font-montserrat text-xl font-semibold text-white sm:text-2xl">What&apos;s gone here</h2>
+						<ul className="space-y-3">
+							{episodes.map((e) => (
+								<li key={e.slug}>
+									<Link
+										href={`/whats-gone/${e.slug}`}
+										className="text-base text-white/75 underline decoration-white/30 underline-offset-4 hover:text-white">
+										{e.title}
+									</Link>
+								</li>
+							))}
+						</ul>
+					</section>
+				)}
+
+				<RelatedMonuments exclude={m.slug} className="mt-14" />
 
 				<section id="sources" className="mt-16 scroll-mt-8 border-t border-white/5 pt-10">
 					<h2 className="mb-6 font-montserrat text-xl font-semibold text-white sm:text-2xl">Sources</h2>

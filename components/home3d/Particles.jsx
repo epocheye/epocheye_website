@@ -156,7 +156,7 @@ function Cloud({ count, track }) {
 		g.setAttribute("aToMeta", new THREE.BufferAttribute(new Float32Array(count * 4), 4));
 		g.setAttribute("aRand", new THREE.BufferAttribute(rand, 1));
 		const el = document.createElement("video");
-		el.src = "/shot2.mp4";
+		el.src = "/shot2-720-v2.mp4";
 		el.muted = true;
 		el.loop = true;
 		el.playsInline = true;

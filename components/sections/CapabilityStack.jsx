@@ -10,7 +10,7 @@ const BLOCKS = [
 	{
 		n: "01",
 		title: "AR Time Travel",
-		desc: "Stand at the monument and see what the record says was there — Tipu Sultan's Summer Palace as it was painted, Bangalore Fort's lost rampart back on its wall.",
+		desc: "Stand at the monument and see what the record says was there — Tipu Sultan's Summer Palace as it was painted.",
 		src: IMG.pyramids,
 		caption: "Pyramids of Giza · Egypt",
 		align: "left",

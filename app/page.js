@@ -10,7 +10,7 @@ export const metadata = {
 		type: "website",
 		siteName: SITE_NAME,
 		url: "/",
-		title: "Epocheye (Epoch Eye): monuments as the record describes them",
+		title: "Epocheye (Epoch Eye): AR app for Indian monuments",
 		description: ONE_LINER,
 	},
 };

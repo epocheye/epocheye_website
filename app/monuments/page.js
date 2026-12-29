@@ -6,9 +6,9 @@ import { MONUMENTS } from "@/lib/monuments";
 import { ONE_LINER, SITE_URL } from "@/lib/site";
 import { breadcrumbs } from "@/lib/seo/schema";
 
-const title = "Epocheye monuments: what is known, and what is not";
+const title = "Indian monuments in AR: what is known, and what is not";
 const description =
-	"Tipu Sultan's Summer Palace, Bangalore Fort, Victoria Memorial and the Indian Museum: what is known, what is disputed and what is not recorded, with sources.";
+	"Tipu Sultan's Summer Palace, Victoria Memorial and the Indian Museum: what is known, what is disputed and what is not recorded, with sources.";
 
 export const metadata = {
 	title,
@@ -40,7 +40,7 @@ export default function MonumentsIndex() {
 			<header className="mb-12">
 				<p className="mb-4 text-[11px] uppercase tracking-[0.18em] text-white/40">Where Epocheye works</p>
 				<h1 className="font-montserrat text-3xl font-light leading-tight text-white sm:text-5xl">
-					Four monuments,
+					Three monuments,
 					<br />
 					<span className="font-semibold">and what the record says.</span>
 				</h1>

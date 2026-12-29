@@ -47,6 +47,12 @@ const nextConfig = {
         destination: '/',
         permanent: false,
       },
+      // Bangalore Fort was taken out of the app (2026-12-29), so its page is unpublished.
+      {
+        source: '/monuments/bangalore-fort',
+        destination: '/monuments',
+        permanent: false,
+      },
       // Pre-orders are closed: old and shared /preorder links land on the homepage.
       {
         source: '/preorder',

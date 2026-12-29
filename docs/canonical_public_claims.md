@@ -4,7 +4,7 @@ The only numbers and facts that may appear in public content: website, creators
 site, social posts, press, pitch material, creator briefs. If a claim is not here,
 it does not go out. If a fact changes, change it here first, then everywhere else.
 
-Last updated: 2026-09-30 (where it works, never-say). Owner: Sambit.
+Last updated: 2026-12-29 (Bangalore Fort removed). Owner: Sambit.
 
 **SEO and monument pages** (docs/seo/) are stricter than this file: no price, no payout
 amount and no currency figure appear on any public page. Prices below stay here as the
@@ -61,15 +61,15 @@ production. Checked by read-only query on 2026-09-30:
 | Tipu Sultan's Summer Palace | Bengaluru | on | Live. Reconstruction and narration (English, Hindi). |
 | Indian Museum | Kolkata | on | Live. |
 | Victoria Memorial | Kolkata | on | Live. The audio guide is still admin-only (`audio_admin_only = true`), so do not promise narration here. |
-| Bangalore Fort | Bengaluru | **off** | Listed as live on every public surface **by owner decision (Sambit, 2026-09-30)**, although production recognition is off. Risk accepted by the owner: a visitor who opens the app at the Fort gets no recognition until `recognition_enabled` is switched on. Switch it on. |
+| Bangalore Fort | Bengaluru | removed | **Not live.** Taken out of the app (owner, 2026-12-29). Never list it as a place where Epocheye works. Its page is unpublished and kept in `content/unpublished-monuments/`. |
 
 Only Tipu Sultan's Summer Palace is listed on the creator page today. The creator
 page's monument list is controlled in **Admin → Settings → Creator Page**. Add a monument
 there only after it is switched on in the app. Do not claim a monument works until it
 does.
 
-**The four public monuments, named exactly:** Tipu Sultan's Summer Palace (Bengaluru),
-Bangalore Fort (Bengaluru), Indian Museum (Kolkata), Victoria Memorial (Kolkata).
+**The three public monuments, named exactly:** Tipu Sultan's Summer Palace (Bengaluru),
+Indian Museum (Kolkata), Victoria Memorial (Kolkata).
 
 Konark Sun Temple and Udayagiri Caves are **not live** (recognition off). Never list them
 as available.
@@ -116,7 +116,7 @@ Change it there, not in page copy.
 - Any access length other than 4 hours
 - A monument's price, or UPI, on the creator site
 - Any monument not listed in Admin → Settings → Creator Page (on the creator site)
-- Konark or Udayagiri as live
+- Konark, Udayagiri or Bangalore Fort as live
 - Waitlist, signup, tester, user or download counts; ratings
 - Backers other than STPI, AWS and Draper Startup House (owner confirmed these three are real, 2026-09-30)
 - Parent-company framing. The company is **Epocheye Private Limited**.
