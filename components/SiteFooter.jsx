@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LEGAL_PAGES } from "@/lib/legal/company";
 import { LIVE_MONUMENTS } from "@/lib/monuments/live";
 import { ALTERNATE_NAME, LEGAL_NAME, PLAY_STORE_URL, SITE_NAME, SOCIAL_PROFILES } from "@/lib/site";
 
@@ -26,8 +27,7 @@ const GROUPS = [
 			{ label: "About", href: "/about" },
 			{ label: "Download", href: "/download" },
 			{ label: "Investors", href: "/investors" },
-			{ label: "Privacy", href: "/privacy" },
-			{ label: "Terms", href: "/terms" },
+			...LEGAL_PAGES,
 		],
 	},
 	{

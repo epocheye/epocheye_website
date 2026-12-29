@@ -1,278 +1,225 @@
-import Link from "next/link";
-import { BGPattern } from "@/components/ui/bg-pattern";
-import SiteFooter from "@/components/SiteFooter";
+import LegalPage, { A, Grievance, Item, List, Mail, P } from "@/components/legal/LegalPage";
+import { COMPANY } from "@/lib/legal/company";
+import { SITE_NAME } from "@/lib/site";
+
+const PATH = "/terms";
+const title = "Terms of Service";
+const description = "The agreement between you and Epocheye Private Limited for the Epocheye app, website, passes and Epocheye Play.";
 
 export const metadata = {
-	alternates: { canonical: "/terms" },
-	title: "Terms of Service | Epocheye",
-	description:
-		"The terms that govern your use of the Epocheye app, website, and creator program.",
+	title: `${title} | ${SITE_NAME}`,
+	description,
+	alternates: { canonical: PATH },
+	openGraph: { type: "website", siteName: SITE_NAME, url: PATH, title: `${title} | ${SITE_NAME}`, description },
 };
 
-const LAST_UPDATED = "June 25, 2026";
+const SUMMARY = [
+	"These terms are a contract between you and Epocheye Private Limited.",
+	"A pass is one payment for the site and time shown before you pay. It does not renew.",
+	"Reconstructions are our best reading of the evidence, not a record of exactly what stood there.",
+	"Nothing here takes away rights the law gives you as a consumer.",
+];
+
+const SECTIONS = [
+	{
+		id: "agreement",
+		title: "The agreement",
+		body: (
+			<>
+				<P>
+					{COMPANY.legalName} (&ldquo;Epocheye&rdquo;, &ldquo;we&rdquo;) runs the Epocheye app, this website, Epocheye Play and our virtual walks
+					(together, the &ldquo;Service&rdquo;). By using the Service you agree to these terms and to our{" "}
+					<A href="/user-policy">User Policy</A>. If you do not agree, please do not use it.
+				</P>
+				<P>
+					Our <A href="/privacy">Privacy Policy</A> explains what we do with your data.
+				</P>
+			</>
+		),
+	},
+	{
+		id: "eligibility",
+		title: "Who can use Epocheye",
+		body: (
+			<P>
+				You must be 18 or older to agree to these terms and to buy a pass. If you are 13 to 17, a parent or guardian must agree for you and make
+				any purchase. Epocheye is not for children under 13.
+			</P>
+		),
+	},
+	{
+		id: "account",
+		title: "Your account",
+		body: (
+			<P>
+				The app needs an account with your name, email and phone number. Keep these correct and keep your sign-in safe. You are responsible for
+				what happens on your account until you tell us it has been misused.
+			</P>
+		),
+	},
+	{
+		id: "service",
+		title: "What the Service does",
+		body: (
+			<>
+				<P>
+					Epocheye shows places as the historical record describes them, using augmented reality, 3D reconstructions, narration and text. The
+					record has gaps and sources disagree. Where we estimate, we aim to say so. Do not rely on a reconstruction as a survey, a valuation or
+					academic proof.
+				</P>
+				<P>
+					What you can see depends on the site and on your phone, its sensors, your location and your connection. We may add, change or remove
+					sites and features. If we remove something you have paid for while your pass is running, section 6 applies.
+				</P>
+			</>
+		),
+	},
+	{
+		id: "passes",
+		title: "Passes and payment",
+		body: (
+			<List>
+				<Item name="Price">The full price is shown before you pay. It can differ by site and by the country you are in.</Item>
+				<Item name="What you get">A pass opens the paid parts of the site or sites named in the app, for the time shown there.</Item>
+				<Item name="When it starts">The time starts when your payment goes through, so buy it when you are ready to begin.</Item>
+				<Item name="No renewal">Each pass is a single payment. We do not charge you again.</Item>
+				<Item name="Payment">
+					Razorpay takes the payment under its own terms. We do not see or keep your full card number or UPI PIN.
+				</Item>
+				<Item name="Codes">Promo and free access codes have no cash value and work only on the terms shown with them.</Item>
+				<Item name="Entry tickets">A pass is not a ticket to the monument.</Item>
+			</List>
+		),
+	},
+	{
+		id: "refunds",
+		title: "If something goes wrong with a pass",
+		body: (
+			<P>
+				If you were charged and the pass did not open, or a fault on our side stopped you using it, email <Mail /> with your account email and the
+				payment reference. We will check it and put it right by restoring your access or refunding you. Refunds go back to the way you paid. This
+				does not limit any refund the law gives you.
+			</P>
+		),
+	},
+	{
+		id: "safety",
+		title: "Your safety",
+		body: (
+			<P>
+				The app asks you to look at a screen in a real place. Watch your surroundings, follow the site&apos;s staff and signs, and do not go
+				anywhere closed because the app shows it. The <A href="/user-policy#at-the-monument">User Policy</A> has the full list.
+			</P>
+		),
+	},
+	{
+		id: "our-content",
+		title: "Our content",
+		body: (
+			<P>
+				The software, 3D models, narration, text and design belong to Epocheye or to the people who license them to us. We give you a personal,
+				non-exclusive, non-transferable right to use them through the Service, for as long as these terms apply to you. Third-party works keep
+				their own licences, shown where they are credited. The <A href="/user-policy#content">User Policy</A> says what you can share.
+			</P>
+		),
+	},
+	{
+		id: "your-content",
+		title: "What you send us",
+		body: (
+			<P>
+				Anything you upload or send, such as a profile photo or feedback, stays yours. You let us store, copy and show it, worldwide and without
+				payment, as needed to run and promote the Service. You confirm that you have the right to share it. We may use ideas and corrections you
+				send without owing you anything.
+			</P>
+		),
+	},
+	{
+		id: "third-parties",
+		title: "Other companies",
+		body: (
+			<P>
+				The Service relies on others, including Google Play, Google Maps, Google Play Services for AR and Razorpay. Their own terms cover their
+				services. We do not run the monuments and do not speak for their owners or authorities.
+			</P>
+		),
+	},
+	{
+		id: "ending",
+		title: "Leaving, and closing an account",
+		body: (
+			<P>
+				You can stop at any time and <A href="/delete-account">ask us to delete your account</A>. We may suspend or close an account that breaks
+				these terms or the User Policy. If we close the Service or end your access without you having broken a rule, we will refund the unused
+				part of any running pass.
+			</P>
+		),
+	},
+	{
+		id: "liability",
+		title: "What we are responsible for",
+		body: (
+			<>
+				<P>
+					We provide the Service with reasonable care, but &ldquo;as is&rdquo;. We do not promise that it will always be available, free of
+					errors or historically exact.
+				</P>
+				<P>
+					As far as the law allows, we are not liable for indirect loss, lost profit or lost data. Nothing in these terms limits liability that
+					cannot be limited by law, including for death or injury caused by negligence, for fraud, or your rights under the Consumer Protection
+					Act, 2019 or the consumer law where you live.
+				</P>
+			</>
+		),
+	},
+	{
+		id: "play",
+		title: "Epocheye Play",
+		body: (
+			<>
+				<P>
+					These points apply to the history game at <A href="/play">/play</A>, along with the rest of these terms.
+				</P>
+				<List>
+					<Item>Play is free. There is nothing to buy in it.</Item>
+					<Item>Display names come from a fixed list. You cannot type your own.</Item>
+					<Item>We may reset leaderboards, streaks and votes at any time.</Item>
+					<Item>
+						Your choices in the game are about evidence and method. They do not change history, and the facts are the same for every player.
+					</Item>
+				</List>
+			</>
+		),
+	},
+	{
+		id: "creators",
+		title: "Creators",
+		body: <P>People in our creator program also agree to separate creator terms. Where the two differ, the creator terms apply to that program.</P>,
+	},
+	{
+		id: "law",
+		title: "Law and disputes",
+		body: (
+			<P>
+				Indian law applies, and courts in India can decide disputes. If you are a consumer, you can also use the consumer commission or court
+				where you live, and you keep the protection of your local consumer law. Please write to us first. Most problems are quicker to fix that
+				way.
+			</P>
+		),
+	},
+	{
+		id: "changes",
+		title: "Changes to these terms",
+		body: (
+			<P>
+				We may update these terms. The date at the top shows the current version. If a change matters to you, we will tell you in the app, on this
+				site or by email before it applies. A change does not alter a pass you have already bought.
+			</P>
+		),
+	},
+	{ id: "contact", title: "Complaints and contact", body: <Grievance /> },
+];
 
 export default function TermsPage() {
-	return (
-		<>
-			<main className="relative isolate min-h-screen bg-[#080808] overflow-hidden">
-				<BGPattern variant="grid" mask="fade-edges" fill="rgba(255,255,255,0.07)" />
-
-				<article className="relative z-10 max-w-3xl mx-auto px-6 sm:px-10 py-20 sm:py-28">
-					<Link
-						href="/"
-						className="text-xs text-white/40 hover:text-white/70 uppercase tracking-widest font-instrument-sans">
-						← Back to home
-					</Link>
-
-					<header className="mt-8 mb-12">
-						<h1 className="font-instrument-serif text-4xl sm:text-5xl text-white">
-							Terms of Service
-						</h1>
-						<p className="mt-4 text-[11px] font-semibold tracking-widest uppercase text-white/40 font-instrument-sans">
-							Last updated: {LAST_UPDATED}
-						</p>
-					</header>
-
-					<div className="space-y-10 font-instrument-sans text-white/60 leading-relaxed">
-						<section>
-							<p>
-								Welcome to Epocheye. These Terms of Service
-								(&ldquo;Terms&rdquo;) govern your access to and use of the
-								Epocheye augmented-reality application, our website, and
-								related services (together, the &ldquo;Service&rdquo;). By
-								creating an account, joining our early-access waitlist, or
-								otherwise using the Service, you agree to these Terms. If you
-								do not agree, please do not use the Service.
-							</p>
-						</section>
-
-						<section>
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								1. The service
-							</h2>
-							<p>
-								Epocheye provides an augmented-reality experience that lets
-								you see historical places and monuments come to life, along
-								with related content and features. We are continually
-								improving the Service and may add, change, or remove features
-								from time to time.
-							</p>
-						</section>
-
-						<section>
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								2. Eligibility &amp; accounts
-							</h2>
-							<ul className="space-y-3 list-disc pl-5">
-								<li>
-									You must be at least 13 years old (or the minimum age of
-									digital consent in your country) to use the Service.
-								</li>
-								<li>
-									You are responsible for the information you provide and for
-									keeping your account credentials secure.
-								</li>
-								<li>
-									You are responsible for all activity that occurs under your
-									account. Notify us promptly of any unauthorized use.
-								</li>
-							</ul>
-						</section>
-
-						<section>
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								3. Acceptable use
-							</h2>
-							<p className="mb-3">When using the Service, you agree not to:</p>
-							<ul className="space-y-3 list-disc pl-5">
-								<li>
-									Break the law, infringe others&apos; rights, or use the
-									Service for any harmful or abusive purpose.
-								</li>
-								<li>
-									Reverse engineer, disrupt, or attempt to gain unauthorized
-									access to the Service or its systems.
-								</li>
-								<li>
-									Upload content that is unlawful, misleading, or that you do
-									not have the right to share.
-								</li>
-								<li>
-									Use the Service in a way that could damage, disable, or
-									impair it for others.
-								</li>
-							</ul>
-						</section>
-
-						<section>
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								4. Creators Program
-							</h2>
-							<p>
-								If you participate in the Epocheye Creators Program, additional
-								rules apply. You are responsible for the content you publish and
-								for complying with applicable disclosure and advertising laws.
-								Promo codes, referrals, conversions, and payouts are tracked in
-								your creator dashboard and are subject to verification.
-								Fraudulent activity may result in withheld payouts and
-								termination from the program. Payouts are processed through our
-								third-party payment providers and may be subject to minimum
-								thresholds and processing times.
-							</p>
-						</section>
-
-						<section>
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								5. Intellectual property
-							</h2>
-							<p>
-								The Service, including its software, design, text, graphics,
-								and reconstructions, is owned by Epocheye or its licensors and
-								is protected by intellectual-property laws. We grant you a
-								limited, non-exclusive, non-transferable, revocable license to
-								use the Service for personal, non-commercial purposes in
-								accordance with these Terms. You may not copy, modify,
-								distribute, or create derivative works without our permission.
-							</p>
-						</section>
-
-						<section>
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								6. Your content
-							</h2>
-							<p>
-								You retain ownership of content you submit to the Service. By
-								submitting content, you grant Epocheye a worldwide,
-								royalty-free license to host, store, reproduce, and display
-								that content as needed to operate and promote the Service. You
-								represent that you have the rights necessary to grant this
-								license.
-							</p>
-						</section>
-
-						<section>
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								7. Third-party services
-							</h2>
-							<p>
-								The Service may rely on or link to third-party services (for
-								example, app stores, hosting, analytics, and payment
-								providers). We are not responsible for third-party services,
-								and your use of them is governed by their own terms.
-							</p>
-						</section>
-
-						<section>
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								8. Disclaimers
-							</h2>
-							<p>
-								The Service is provided &ldquo;as is&rdquo; and &ldquo;as
-								available&rdquo; without warranties of any kind, whether
-								express or implied. Historical reconstructions are
-								interpretations and may not be precisely accurate. We do not
-								warrant that the Service will be uninterrupted, error-free, or
-								secure.
-							</p>
-						</section>
-
-						<section>
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								9. Limitation of liability
-							</h2>
-							<p>
-								To the maximum extent permitted by law, Epocheye and its
-								affiliates will not be liable for any indirect, incidental,
-								special, consequential, or punitive damages, or for any loss of
-								data, profits, or goodwill, arising from your use of the
-								Service.
-							</p>
-						</section>
-
-						<section>
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								10. Termination
-							</h2>
-							<p>
-								You may stop using the Service at any time. We may suspend or
-								terminate your access if you violate these Terms or if we
-								discontinue the Service. Provisions that by their nature should
-								survive termination will continue to apply.
-							</p>
-						</section>
-
-						<section>
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								11. Changes to these terms
-							</h2>
-							<p>
-								We may update these Terms from time to time. When we do, we
-								will revise the &ldquo;Last updated&rdquo; date above. Your
-								continued use of the Service after changes take effect
-								constitutes acceptance of the updated Terms.
-							</p>
-						</section>
-
-						<section>
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								12. Contact us
-							</h2>
-							<p>
-								Questions about these Terms? Reach us at{" "}
-								<a
-									href="mailto:support@epocheye.app"
-									className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
-									support@epocheye.app
-								</a>
-								. See also our{" "}
-								<Link
-									href="/privacy"
-									className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
-									Privacy Policy
-								</Link>
-								.
-							</p>
-						</section>
-
-						{/* [SAMBIT: legal review before launch] Epocheye Play section, added 2026-11-17. */}
-						<section id="play" className="scroll-mt-24">
-							<h2 className="font-instrument-serif text-2xl text-white mb-4">
-								13. Epocheye Play
-							</h2>
-							<p className="mb-3">
-								These points apply to Epocheye Play, the history game at{" "}
-								<Link
-									href="/play"
-									className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
-									/play
-								</Link>
-								. The rest of these Terms apply to it too.
-							</p>
-							<ul className="space-y-3 list-disc pl-5">
-								<li>Play is free. There is nothing to buy in it.</li>
-								<li>
-									Display names come from a fixed list of made-up names. You cannot
-									choose or type your own.
-								</li>
-								<li>
-									We may reset leaderboards, streaks and votes at any time.
-								</li>
-								<li>
-									The choices you make in the game are about evidence and method.
-									They do not change history. The facts the game tells are the same
-									for every player.
-								</li>
-								<li>
-									The game, its story, its renders and its narration belong to
-									Epocheye or its licensors. The sources and images we use are
-									credited in the game.
-								</li>
-							</ul>
-						</section>
-					</div>
-				</article>
-			</main>
-			<SiteFooter />
-		</>
-	);
+	return <LegalPage path={PATH} title={title} summary={SUMMARY} sections={SECTIONS} />;
 }
