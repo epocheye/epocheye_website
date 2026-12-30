@@ -4,7 +4,8 @@ import { GA_ID } from "@/lib/analytics/ga";
 import { COMPANY } from "@/lib/legal/company";
 import { SITE_NAME } from "@/lib/site";
 
-// Written from the code of this site, the app and its API as they stood on 2026-12-29. If the code
+// Written from the code of this site and its API, and of app 1.6.1 (12 Dec 2026). Google Play had a
+// newer app, 2.0.2, whose code was not on GitHub: check this page against it. If the code
 // changes what is collected, sent or kept, change this page with it. The "play" section is
 // summarised at /play/privacy: keep the two in step.
 
@@ -22,6 +23,7 @@ export const metadata = {
 const SUMMARY = [
 	"We do not sell your data and we show no ads.",
 	"We collect what the app needs: your account, your location at our sites, your passes and how the app is used.",
+	"Pictures you send to recognise an object go to our servers and to Google's AI.",
 	"Camera, location, step counting and notifications work only if you allow them on your phone.",
 	"You can ask for a copy of your data, a correction or deletion at any time.",
 ];
@@ -52,8 +54,10 @@ const SECTIONS = [
 					place, position and time. A position elsewhere is checked and not stored against you. Searches for nearby places are cached by area, without your name or account.
 				</Item>
 				<Item name="Your camera">
-					With your permission, to draw the past over the live view. The current app does not send camera pictures to our servers. On some phones
-					and sites, Google&apos;s augmented reality service uses the camera view to work out where you are (see section 5).
+					With your permission, to draw the past over the live view and to recognise objects. When you use the app to recognise an object, it
+					sends that picture to our servers, and Google&apos;s Gemini models identify it for us. If the object is not recognised, we may keep the
+					picture with the place it was taken, to work out what it is and improve recognition. On some phones and sites, Google&apos;s augmented
+					reality service also uses the camera view to work out where you are (see section 5).
 				</Item>
 				<Item name="Your movement">
 					With your permission, the step counter and motion sensors move you through a reconstruction. We do not store your step count.
@@ -76,13 +80,19 @@ const SECTIONS = [
 		),
 	},
 	{
-		id: "older",
-		title: "Older versions of the app",
+		id: "ai",
+		title: "AI features",
 		body: (
-			<P>
-				Until December 2026 the app could also recognise objects from a photo and chat with an AI guide. Google&apos;s Gemini models handled
-				those photos and messages for us. Both features are gone. We may still hold records from them, and you can ask us to delete yours.
-			</P>
+			<>
+				<P>
+					Google&apos;s Gemini models recognise objects in the pictures you send. Try to keep people out of those pictures. AI can be wrong, so
+					check the source shown with an answer.
+				</P>
+				<P>
+					Some versions of the app also have a chat with an AI guide. Gemini writes the replies, and we keep the chat with your account. Do not
+					type anything private into it. You can ask us to delete your pictures and chats.
+				</P>
+			</>
 		),
 	},
 	{
@@ -127,13 +137,13 @@ const SECTIONS = [
 				<List>
 					<Item name="Amazon Web Services, Neon, Upstash and Vercel">Hosting, databases and this website.</Item>
 					<Item name="Google">
-						Sign-in, push notifications, maps and website analytics. The app also runs on Google Play Services for AR (ARCore), which is provided
+						Sign-in, push notifications, maps, website analytics, and the Gemini models that recognise objects and write AI replies. The app also runs on Google Play Services for AR (ARCore), which is provided
 						by Google and governed by the <A href="https://policies.google.com/privacy">Google Privacy Policy</A>. Where a site uses its Geospatial
 						feature, visual data from your camera goes to Google to find your position.
 					</Item>
 					<Item name="Apple">Sign-in, if you choose it.</Item>
 					<Item name="Razorpay">Payments.</Item>
-					<Item name="Cloudinary">Storing profile photos and other images.</Item>
+					<Item name="Cloudinary">Storing profile photos and other images, which can include pictures sent for recognition.</Item>
 					<Item name="Geoapify">Place search. It gets the position or words you search with, not your name.</Item>
 					<Item name="Resend">Sending Epocheye Play emails.</Item>
 				</List>
@@ -168,6 +178,10 @@ const SECTIONS = [
 		body: (
 			<List>
 				<Item name="Your account, visits, saved places and photo">Until you ask us to delete your account.</Item>
+				<Item name="AI guide chats">Until you delete them or ask us to delete your account.</Item>
+				<Item name="Pictures sent for recognition">
+					If we keep one, until we no longer need it to improve recognition, or you ask us to delete it.
+				</Item>
 				<Item name="Payment records">As long as Indian tax and company law requires, even after your account is deleted.</Item>
 				<Item name="Usage and crash records">
 					While they help us fix and improve the app. When your account is deleted we delete them or remove the link to you. Totals that identify
